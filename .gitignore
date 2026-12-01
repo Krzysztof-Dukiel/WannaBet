@@ -1,0 +1,25 @@
+# Gradle & Android Studio
+.gradle/
+build/
+app/build/
+captures/
+.navigation/
+output.json
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local configuration & secrets (NIGDY nie commitować)
+local.properties
+google-services.json
+*.jks
+*.keystore
+.env
+.env.*
+
+# IDE files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
