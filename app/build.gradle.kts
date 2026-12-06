@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     // TODO: Dodać pluginy DI (Hilt) / KSP (Room) / Google Services (FCM/Firebase) wg decyzji zespołu
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -58,10 +59,22 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
 
     // TODO: Uzupełnić zależności po wyborze stacku przez zespół:
-    // - Lokalna baza (Room)
-    // - Backend / Chmura (Firebase Firestore + Auth + FCM lub Supabase)
-    // - Dependency Injection (Hilt lub Koin)
-    // - Skanowanie/generowanie kodów QR (np. ZXing / CameraX + ML Kit)
+// room db
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+
+    // firebas
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.firebase.messaging)
+
+    // koin
+    implementation(libs.koin.androidx.compose)
+
+    //  QR
+    implementation(libs.zxing.core)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
