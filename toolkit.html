@@ -1,0 +1,2913 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WannaBet – Design System &amp; UI Toolkit (Soft Violet)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Ubuntu:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      /* Zbalansowana paleta domyślna (Crisp Dark Violet) */
+      --text: #F5F3FA;
+      --text-muted: #A39BB8;
+      --bg: #0D0B16;
+      --surface: #161322;
+      --surface-elevated: #201C31;
+      --primary: #5235C4;
+      --primary-hover: #6245D6;
+      --secondary: #D2BCFA;
+      --secondary-hover: #DFCEFC;
+      --on-secondary: #0D0B16;
+      --secondary-muted: #2D2745;
+      --secondary-muted-hover: #393256;
+      --accent: #9333EA;
+      --accent-soft: rgba(147, 51, 234, 0.22);
+      --success: #34D399;
+      --success-soft: rgba(52, 211, 153, 0.16);
+      --danger: #F45B69;
+      --danger-soft: rgba(244, 91, 105, 0.18);
+      --border-subtle: rgba(210, 188, 250, 0.13);
+      --border-hover: rgba(210, 188, 250, 0.30);
+      --phone-shadow: 0 20px 48px rgba(0, 0, 0, 0.48);
+      --indicator-bg: rgba(241, 238, 247, 0.20);
+      --badge-win-text: #6EE7B7;
+      --badge-primary-text: #F5F3FA;
+      --badge-lavender-bg: rgba(210, 188, 250, 0.15);
+      --badge-lavender-text: var(--secondary);
+      --danger-text: #FDA4AF;
+    }
+
+    /* Tryb jasny (białe / kremowe tło) – dopracowane kontrasty i cienie */
+    body[data-mode="light"] {
+      --border-subtle: rgba(15, 23, 42, 0.10);
+      --border-hover: rgba(15, 23, 42, 0.24);
+      --phone-shadow: 0 18px 44px rgba(15, 23, 42, 0.12);
+      --indicator-bg: rgba(15, 23, 42, 0.18);
+      --badge-win-text: #047857;
+      --badge-primary-text: var(--primary);
+      --badge-lavender-bg: var(--surface-elevated);
+      --badge-lavender-text: var(--text);
+      --danger-text: var(--danger);
+    }
+
+    body[data-mode="light"] .badge-primary {
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      border-color: color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+
+    body[data-mode="light"] .btn-utility {
+      border-color: rgba(15, 23, 42, 0.18);
+      color: var(--text);
+    }
+
+    body[data-mode="light"] .btn-utility:hover {
+      background: var(--surface-elevated);
+      border-color: var(--primary);
+    }
+
+    body[data-mode="light"] .notif-item.type-quiet {
+      background: var(--surface-elevated);
+      border-left-color: rgba(15, 23, 42, 0.18);
+    }
+
+    body[data-mode="light"] .schema-card {
+      background: var(--surface-elevated);
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+
+    body[data-mode="light"] .swatch-square {
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+
+    body[data-mode="light"] .wb-input {
+      background: var(--surface);
+      border-color: rgba(15, 23, 42, 0.18);
+    }
+
+    body[data-mode="light"] .btn-icon {
+      color: var(--text);
+    }
+
+    body[data-mode="light"] .hub-icon,
+    body[data-mode="light"] .icon-preview,
+    body[data-mode="light"] .live-icon,
+    body[data-mode="light"] .notif-icon {
+      color: var(--primary);
+    }
+
+    body[data-mode="light"] .hub-tile.highlight .hub-icon {
+      color: #FFFFFF;
+    }
+
+    /* Przełącznik 6 palet kolorystycznych */
+    .palette-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .palette-btn {
+      appearance: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 9999px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .palette-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-hover);
+    }
+
+    .palette-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .palette-dots {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .palette-dots i {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      margin-left: -3px;
+    }
+
+    .palette-dots i:first-child {
+      margin-left: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Ubuntu', system-ui, sans-serif;
+      padding: 36px 20px 64px;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    header {
+      text-align: center;
+    }
+
+    header h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+
+    header h1 .accent-word {
+      color: var(--secondary);
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .section-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 12px;
+    }
+
+    /* 1. PALETA KOLORÓW (kwadraty) + TYPOGRAFIA */
+    .foundations-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 10px;
+    }
+
+    .color-swatch-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .swatch-square {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+
+    .swatch-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .swatch-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .swatch-hex {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      color: var(--secondary);
+      letter-spacing: 0.3px;
+    }
+
+    .swatch-role {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .type-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .font-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .font-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 10px;
+    }
+
+    .font-specimen {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .font-specimen.is-sg { font-family: 'Space Grotesk', sans-serif; }
+    .font-specimen.is-ub { font-family: 'Ubuntu', sans-serif; }
+
+    .type-scale-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .type-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .type-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 3. PRZYCISKI (4 typy – matowe, bez neonowej poświaty) */
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-tag {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .preview-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      appearance: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      text-decoration: none;
+      user-select: none;
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* 1. Primary – bez kolorowego rozmycia */
+    .btn-primary {
+      height: 48px;
+      padding: 0 20px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 15px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* 2. Secondary */
+    .btn-secondary {
+      height: 48px;
+      padding: 0 18px;
+      border-radius: 12px;
+      background: var(--secondary-muted);
+      color: var(--text);
+      font-family: 'Ubuntu', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--secondary-muted-hover);
+    }
+
+    /* 3. Highlight */
+    .btn-highlight {
+      height: 48px;
+      padding: 0 18px;
+      border-radius: 12px;
+      background: var(--secondary);
+      color: var(--on-secondary);
+      font-size: 14px;
+    }
+
+    .btn-highlight:hover {
+      background: var(--secondary-hover);
+    }
+
+    /* 4. Settings & Utility */
+    .btn-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--secondary);
+    }
+
+    .btn-icon:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .btn-utility {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: transparent;
+      border: 1px solid rgba(200, 185, 232, 0.20);
+      color: var(--secondary);
+      font-family: 'Ubuntu', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+    }
+
+    .btn-utility:hover {
+      background: rgba(200, 185, 232, 0.08);
+      border-color: var(--secondary);
+    }
+
+    .btn-pill {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-family: 'Ubuntu', sans-serif;
+      font-weight: 500;
+      font-size: 12px;
+      gap: 5px;
+    }
+
+    .btn-pill.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* 4. FORMULARZE, STAWKI I ZAOKRĄGLENIA */
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .wb-input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .wb-label {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .wb-input {
+      height: 44px;
+      width: 100%;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid rgba(200, 185, 232, 0.18);
+      color: var(--text);
+      font-family: 'Ubuntu', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .wb-input:focus {
+      border-color: var(--primary);
+    }
+
+    .wb-toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+    }
+
+    .wb-switch {
+      width: 44px;
+      height: 24px;
+      border-radius: 9999px;
+      background: var(--secondary-muted);
+      position: relative;
+      transition: background-color 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .wb-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--text);
+      transition: transform 0.18s ease;
+    }
+
+    .wb-toggle-row.is-on .wb-switch {
+      background: var(--primary);
+    }
+
+    .wb-toggle-row.is-on .wb-switch::after {
+      transform: translateX(20px);
+    }
+
+    .stake-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stake-chip {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .stake-chip.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .stake-chip.is-allin.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #111019;
+    }
+
+    .radius-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .radius-sample {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .radius-box {
+      width: 44px;
+      height: 44px;
+      background: var(--surface-elevated);
+      border: 1.5px solid rgba(200, 185, 232, 0.45);
+    }
+
+    /* 5. BADGE I SCHEMATY POWIADOMIEŃ */
+    .badges-bar {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 4px 9px;
+      border-radius: 7px;
+    }
+
+    .badge-accent {
+      background: var(--accent);
+      border: 1px solid rgba(210, 188, 250, 0.22);
+      color: #FFFFFF;
+    }
+
+    .badge-primary {
+      background: color-mix(in srgb, var(--primary) 26%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary) 42%, transparent);
+      color: var(--badge-primary-text);
+    }
+
+    .badge-lavender {
+      background: var(--badge-lavender-bg);
+      color: var(--badge-lavender-text);
+    }
+
+    .badge-danger {
+      background: var(--danger);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .badge-win {
+      background: var(--success-soft);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      color: var(--badge-win-text);
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+
+    .notif-schemas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .schema-card {
+      background: rgba(25, 23, 36, 0.55);
+      border: 1px dashed rgba(200, 185, 232, 0.18);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .schema-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--secondary);
+      padding: 0 2px;
+    }
+
+    .schema-label small {
+      font-family: 'Ubuntu', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* 6. AUTORSKIE IKONY */
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: 10px;
+    }
+
+    .icon-tile {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+      transition: border-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .icon-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+    }
+
+    .icon-preview {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--surface-elevated);
+      color: var(--secondary);
+      display: grid;
+      place-items: center;
+    }
+
+    .icon-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .icon-use {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* 7. MAKIETY TELEFONU – JEDNAKOWY ROZMIAR 390px */
+    .mockup-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .phones-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 28px;
+      width: 100%;
+    }
+
+    .phone-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 390px;
+      max-width: 100%;
+      flex: 0 0 390px;
+    }
+
+    .phone-caption {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .phone-frame {
+      width: 390px;
+      max-width: 100%;
+      min-height: 760px;
+      background: var(--bg);
+      border: 1.5px solid var(--border-hover);
+      border-radius: 36px;
+      padding: 14px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--phone-shadow);
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 0 4px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 6px 12px 6px 6px;
+      cursor: pointer;
+      color: var(--text);
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .mini-profile:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-elevated);
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      display: grid;
+      place-items: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #FFFFFF;
+    }
+
+    .status-dot {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      border: 2px solid var(--surface);
+    }
+
+    .profile-nick {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .coin-pill {
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--secondary);
+    }
+
+    .btn-host {
+      height: 58px;
+      width: 100%;
+      border-radius: 16px;
+      font-size: 17px;
+      letter-spacing: 0.6px;
+    }
+
+    /* Ostatnia aktywność */
+    .live-widget {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .live-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .live-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .live-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--surface-elevated);
+      color: var(--secondary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .live-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .live-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .live-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .filter-strip {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-strip .btn-pill {
+      flex: 1;
+    }
+
+    .live-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .live-actions .btn-highlight {
+      flex: 1;
+      height: 38px;
+      padding: 0 12px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    /* 4 kafelki 2x2 */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .hub-tile {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--text);
+      transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .hub-tile:hover {
+      transform: translateY(-2px);
+      background: var(--surface-elevated);
+      border-color: var(--border-hover);
+    }
+
+    .hub-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--surface-elevated);
+      color: var(--secondary);
+      display: grid;
+      place-items: center;
+    }
+
+    .hub-tile.highlight .hub-icon {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .hub-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: var(--badge-lavender-bg);
+      color: var(--badge-lavender-text);
+    }
+
+    .hub-badge.add-shortcut {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    .hub-badge.alert-count {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .hub-tile-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .home-indicator {
+      width: 110px;
+      height: 4px;
+      border-radius: 9999px;
+      background: var(--indicator-bg);
+      margin: auto auto 0;
+    }
+
+    /* Lista powiadomień */
+    .notif-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .notif-header-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .notif-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .notif-item {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid transparent;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: background-color 0.16s ease;
+    }
+
+    .notif-item:hover {
+      background: var(--surface-elevated);
+    }
+
+    .notif-item.type-bookmaker { border-left-color: var(--secondary); }
+    .notif-item.type-veto-window { border-left-color: var(--accent); }
+    .notif-item.type-vetoed {
+      border-left-color: var(--danger);
+      background: linear-gradient(90deg, rgba(217, 107, 120, 0.08), var(--surface) 45%);
+    }
+    .notif-item.type-new-bet { border-left-color: var(--primary); }
+    .notif-item.type-settled { border-left-color: var(--success); }
+    .notif-item.type-room,
+    .notif-item.type-friend { border-left-color: rgba(200, 185, 232, 0.4); }
+    .notif-item.type-quiet {
+      padding: 9px 12px;
+      background: rgba(25, 23, 36, 0.6);
+      border-left-color: rgba(241, 238, 247, 0.14);
+    }
+
+    .notif-item.is-hidden { display: none; }
+
+    .notif-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .notif-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .notif-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface-elevated);
+      color: var(--secondary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .notif-item.type-veto-window .notif-icon {
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      color: var(--accent);
+    }
+
+    .notif-item.type-vetoed .notif-icon {
+      background: color-mix(in srgb, var(--danger) 18%, transparent);
+      color: var(--danger);
+    }
+
+    .notif-item.type-settled .notif-icon {
+      background: color-mix(in srgb, var(--success) 16%, transparent);
+      color: var(--success);
+    }
+
+    .notif-item.type-new-bet .notif-icon {
+      background: color-mix(in srgb, var(--primary) 22%, transparent);
+      color: var(--primary);
+    }
+
+    .notif-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .notif-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .notif-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .notif-time {
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .notif-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-left: 44px;
+    }
+
+    .notif-btn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .notif-btn-danger {
+      background: var(--danger-soft);
+      border: 1px solid rgba(217, 107, 120, 0.38);
+      color: var(--danger-text);
+    }
+
+    .notif-btn-danger:hover {
+      background: rgba(217, 107, 120, 0.24);
+    }
+
+    /* Ekran Aktywnych Gier */
+    .games-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .game-room-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--text);
+      transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .game-room-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-elevated);
+      border-color: var(--border-hover);
+    }
+
+    .game-room-card.has-alert {
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    .game-room-card.is-hidden { display: none; }
+
+    .game-room-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .game-room-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .game-room-arrow {
+      color: var(--secondary);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    /* Okno Pokoju */
+    .room-header-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .room-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .room-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .players-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .player-chip {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .player-chip.is-leader {
+      border-color: rgba(200, 185, 232, 0.30);
+    }
+
+    .player-mini-av {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--surface-elevated);
+      display: grid;
+      place-items: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .player-chip.is-leader .player-mini-av {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .player-chip.is-joker .player-mini-av {
+      background: var(--danger-soft);
+      color: #F0A3AC;
+    }
+
+    .player-nick {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .player-pts {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10.5px;
+      color: var(--secondary);
+    }
+
+    .room-bets {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .room-bet-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .room-bet-card.is-veto {
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    .room-bet-card.is-hidden { display: none; }
+
+    .bet-q {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .odds-bar {
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--surface-elevated);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .odds-yes { background: var(--primary); }
+    .odds-no { background: var(--secondary); }
+
+    .odds-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .odds-meta strong { color: var(--text); }
+
+    .bet-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .bet-btn-row .btn {
+      height: 36px;
+      padding: 0 10px;
+      font-size: 12.5px;
+      border-radius: 9px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>WannaBet – <span class="accent-word" id="active-theme-title">Crisp Dark Violet</span></h1>
+      <p id="active-theme-subtitle">Przełączaj 12 gotowych wersji kolorystycznych na żywo (6 jasnych + 6 ciemnych)</p>
+      <div class="palette-switcher" id="palette-switcher">
+        <button class="palette-btn is-active" data-theme="violet">
+          <span class="palette-dots"><i style="background:#0D0B16"></i><i style="background:#5235C4"></i><i style="background:#9333EA"></i></span>
+          1. Crisp Violet
+        </button>
+        <button class="palette-btn" data-theme="paper">
+          <span class="palette-dots"><i style="background:#F8F9FC"></i><i style="background:#4F46E5"></i><i style="background:#7C3AED"></i></span>
+          2. Clean Paper
+        </button>
+        <button class="palette-btn" data-theme="terracotta">
+          <span class="palette-dots"><i style="background:#FAF6F0"></i><i style="background:#D95D24"></i><i style="background:#B45309"></i></span>
+          3. Warm Terracotta
+        </button>
+        <button class="palette-btn" data-theme="cobalt">
+          <span class="palette-dots"><i style="background:#F4F7F6"></i><i style="background:#1D4ED8"></i><i style="background:#0D9488"></i></span>
+          4. Sunlit Cobalt
+        </button>
+        <button class="palette-btn" data-theme="espresso">
+          <span class="palette-dots"><i style="background:#120E0B"></i><i style="background:#D95D1E"></i><i style="background:#F5D5B0"></i></span>
+          5. Espresso Amber
+        </button>
+        <button class="palette-btn" data-theme="forest">
+          <span class="palette-dots"><i style="background:#091311"></i><i style="background:#0F766E"></i><i style="background:#E9C97B"></i></span>
+          6. Poker Forest
+        </button>
+        <button class="palette-btn" data-theme="sage">
+          <span class="palette-dots"><i style="background:#F7F4EE"></i><i style="background:#2E6F5E"></i><i style="background:#65A30D"></i></span>
+          7. Warm Sand + Sage
+        </button>
+        <button class="palette-btn" data-theme="berry">
+          <span class="palette-dots"><i style="background:#FDF7F8"></i><i style="background:#BE185D"></i><i style="background:#7E22CE"></i></span>
+          8. Blush + Berry
+        </button>
+        <button class="palette-btn" data-theme="swiss">
+          <span class="palette-dots"><i style="background:#FAFAFA"></i><i style="background:#18181B"></i><i style="background:#DC2626"></i></span>
+          9. Swiss Mono Red
+        </button>
+        <button class="palette-btn" data-theme="navy">
+          <span class="palette-dots"><i style="background:#0B1220"></i><i style="background:#2563EB"></i><i style="background:#EAB308"></i></span>
+          10. Slate Navy + Gold
+        </button>
+        <button class="palette-btn" data-theme="coral">
+          <span class="palette-dots"><i style="background:#121215"></i><i style="background:#E11D48"></i><i style="background:#FECDD3"></i></span>
+          11. Charcoal + Coral
+        </button>
+        <button class="palette-btn" data-theme="lime">
+          <span class="palette-dots"><i style="background:#101211"></i><i style="background:#4D7C0F"></i><i style="background:#BEF264"></i></span>
+          12. Obsidian + Lime
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. PALETA KOLORÓW -->
+    <section class="foundations-wrap">
+      <div>
+        <h2 class="section-heading" id="palette-heading">1. Paleta Kolorów (Crisp Dark Violet)</h2>
+        <div class="color-grid" id="color-grid">
+          <div class="color-swatch-card" data-token="bg">
+            <div class="swatch-square" style="background:#0D0B16;"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Background</span>
+              <span class="swatch-hex">#0D0B16</span>
+              <span class="swatch-role">Tło ekranów</span>
+            </div>
+          </div>
+          <div class="color-swatch-card" data-token="surface">
+            <div class="swatch-square" style="background:#161322;"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Surface</span>
+              <span class="swatch-hex">#161322</span>
+              <span class="swatch-role">Karty / Kafelki</span>
+            </div>
+          </div>
+          <div class="color-swatch-card" data-token="surfaceElevated">
+            <div class="swatch-square" style="background:#201C31;"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Surface Elevated</span>
+              <span class="swatch-hex">#201C31</span>
+              <span class="swatch-role">Hover / Ikony</span>
+            </div>
+          </div>
+          <div class="color-swatch-card" data-token="primary">
+            <div class="swatch-square" style="background:#5235C4;"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Primary</span>
+              <span class="swatch-hex">#5235C4</span>
+              <span class="swatch-role">Główne CTA / Filtry</span>
+            </div>
+          </div>
+          <div class="color-swatch-card" data-token="secondary">
+            <div class="swatch-square" style="background:#D2BCFA;"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Secondary</span>
+              <span class="swatch-hex">#D2BCFA</span>
+              <span class="swatch-role">Highlight / Akcent</span>
+            </div>
+          </div>
+          <div class="color-swatch-card" data-token="secondaryMuted">
+            <div class="swatch-square" style="background:#2D2745;"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Secondary Muted</span>
+              <span class="swatch-hex">#2D2745</span>
+              <span class="swatch-role">Przycisk poboczny</span>
+            </div>
+          </div>
+          <div class="color-swatch-card" data-token="accent">
+            <div class="swatch-square" style="background:#9333EA;"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Accent</span>
+              <span class="swatch-hex">#9333EA</span>
+              <span class="swatch-role">Weto / Pilne alerty</span>
+            </div>
+          </div>
+          <div class="color-swatch-card" data-token="text">
+            <div class="swatch-square" style="background:#F5F3FA;"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Text Primary</span>
+              <span class="swatch-hex">#F5F3FA</span>
+              <span class="swatch-role">Nagłówki i treść</span>
+            </div>
+          </div>
+          <div class="color-swatch-card" data-token="success">
+            <div class="swatch-square" style="background:#34D399;"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Success</span>
+              <span class="swatch-hex">#34D399</span>
+              <span class="swatch-role">Wygrana / Online</span>
+            </div>
+          </div>
+          <div class="color-swatch-card" data-token="danger">
+            <div class="swatch-square" style="background:#F45B69;"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Danger</span>
+              <span class="swatch-hex">#F45B69</span>
+              <span class="swatch-role">Spór / Krętacz</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. TYPOGRAFIA -->
+      <div>
+        <h2 class="section-heading">2. Typografia i Skala Tekstów</h2>
+        <div class="type-layout">
+          <div class="font-card">
+            <div class="font-card-head">
+              <span class="font-specimen is-sg">Aa Space Grotesk</span>
+              <span class="type-meta">Bold 700 • Nagłówki, CTA, Liczby</span>
+            </div>
+            <div class="type-scale-list">
+              <div class="type-row">
+                <span style="font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;">Ekran / Display</span>
+                <span class="type-meta">24px • Bold</span>
+              </div>
+              <div class="type-row">
+                <span style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;">Tytuł ekranu (H2)</span>
+                <span class="type-meta">18px • Bold</span>
+              </div>
+              <div class="type-row">
+                <span style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;">Tytuł karty / Przycisk</span>
+                <span class="type-meta">15px • Bold</span>
+              </div>
+              <div class="type-row">
+                <span style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;">BADGE / STATUS</span>
+                <span class="type-meta">11px • Bold</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="font-card">
+            <div class="font-card-head">
+              <span class="font-specimen is-ub">Aa Ubuntu</span>
+              <span class="type-meta">Regular 400 / Medium 500 • Treść</span>
+            </div>
+            <div class="type-scale-list">
+              <div class="type-row">
+                <span style="font-family:'Ubuntu',sans-serif;font-size:15px;font-weight:500;">Tekst podstawowy (Body)</span>
+                <span class="type-meta">15px • Medium</span>
+              </div>
+              <div class="type-row">
+                <span style="font-family:'Ubuntu',sans-serif;font-size:14px;font-weight:400;">Opis zakładu i formularze</span>
+                <span class="type-meta">14px • Regular</span>
+              </div>
+              <div class="type-row">
+                <span style="font-family:'Ubuntu',sans-serif;font-size:12px;color:var(--text-muted);">Podtytuł karty / Metadane</span>
+                <span class="type-meta">12px • Regular</span>
+              </div>
+              <div class="type-row">
+                <span style="font-family:'Ubuntu',sans-serif;font-size:11px;color:var(--text-muted);">Znacznik czasu • 4m temu</span>
+                <span class="type-meta">11px • Regular</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PRZYCISKI (4 TYPY) -->
+    <section>
+      <h2 class="section-heading">3. Przyciski (4 typy)</h2>
+      <div class="toolkit-grid">
+        <article class="card">
+          <div>
+            <div class="card-title">Primary</div>
+            <div class="card-tag">Główne CTA • #5235C4</div>
+          </div>
+          <div class="preview-row">
+            <button class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 3v2M12 19v2M3 12h2M19 12h2M9 12h6M12 9v6"></path>
+              </svg>
+              Hostuj grę
+            </button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-title">Secondary</div>
+            <div class="card-tag">Akcja poboczna • #2D2745</div>
+          </div>
+          <div class="preview-row">
+            <button class="btn btn-secondary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"></path>
+                <rect x="8" y="8" width="3" height="3"></rect>
+                <rect x="13" y="8" width="3" height="3"></rect>
+                <rect x="8" y="13" width="3" height="3"></rect>
+                <path d="M14 14h2v2"></path>
+              </svg>
+              Dołącz kodem
+            </button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-title">Highlight</div>
+            <div class="card-tag">Szybka decyzja • #D2BCFA</div>
+          </div>
+          <div class="preview-row">
+            <button class="btn btn-highlight">Wchodzę w to</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-title">Settings &amp; Utility</div>
+            <div class="card-tag">Ikony akcji i techniczne</div>
+          </div>
+          <div class="preview-row">
+            <button class="btn btn-icon" aria-label="Ustawienia" title="Ustawienia">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="4" y1="7" x2="20" y2="7"></line>
+                <circle cx="9" cy="7" r="2.2" fill="#232032"></circle>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+                <circle cx="16" cy="12" r="2.2" fill="#232032"></circle>
+                <line x1="4" y1="17" x2="20" y2="17"></line>
+                <circle cx="11" cy="17" r="2.2" fill="#232032"></circle>
+              </svg>
+            </button>
+            <button class="btn btn-utility">Veto</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. FORMULARZE, STAWKI I ZAOKRĄGLENIA -->
+    <section>
+      <h2 class="section-heading">4. Formularze, Stawki i Zaokrąglenia</h2>
+      <div class="forms-grid">
+        <article class="card">
+          <div class="card-title">Pole tekstowe (Input)</div>
+          <div class="wb-input-wrap">
+            <label class="wb-label" for="demo-input">Pytanie zakładu / Kod pokoju</label>
+            <input id="demo-input" class="wb-input" type="text" placeholder="np. Czy Bartek zbije szklankę?" />
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">Przełącznik (Hidden Bet)</div>
+          <div class="wb-toggle-row is-on" id="hidden-bet-toggle" role="switch" aria-checked="true" tabindex="0">
+            <div class="swatch-info">
+              <span class="swatch-name">Ukryj przed celem</span>
+              <span class="swatch-role">Cel nie widzi zakładu ani pushy</span>
+            </div>
+            <div class="wb-switch"></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">Szybkie stawki (Quick Stakes)</div>
+          <div class="stake-chips" id="stake-chips">
+            <button class="stake-chip">50</button>
+            <button class="stake-chip is-active">100</button>
+            <button class="stake-chip">250</button>
+            <button class="stake-chip is-allin">ALL IN</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">Zaokrąglenia (Border Radius)</div>
+          <div class="radius-row">
+            <div class="radius-sample">
+              <div class="radius-box" style="border-radius:8px;"></div>
+              <span>8px • Badge</span>
+            </div>
+            <div class="radius-sample">
+              <div class="radius-box" style="border-radius:12px;"></div>
+              <span>12px • Button</span>
+            </div>
+            <div class="radius-sample">
+              <div class="radius-box" style="border-radius:16px;"></div>
+              <span>16px • Karta</span>
+            </div>
+            <div class="radius-sample">
+              <div class="radius-box" style="border-radius:9999px;"></div>
+              <span>Full • Pill</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. STATUSY I SCHEMATY POWIADOMIEŃ -->
+    <section>
+      <h2 class="section-heading">5. Statusy i Schematy Powiadomień</h2>
+      <div class="badges-bar">
+        <span class="badge badge-accent"><span class="badge-dot"></span> WETO 00:38</span>
+        <span class="badge badge-primary">LIVE • 12m</span>
+        <span class="badge badge-lavender">HIDDEN BET</span>
+        <span class="badge badge-danger">SPÓR</span>
+        <span class="badge badge-win">+240</span>
+      </div>
+
+      <div class="notif-schemas-grid">
+        <div class="schema-card">
+          <div class="schema-label">
+            <span>1. Okno Weta</span>
+            <small>Zavetuj zakład</small>
+          </div>
+          <article class="notif-item type-veto-window">
+            <div class="notif-top">
+              <div class="notif-main">
+                <div class="notif-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="3" width="12" height="16" rx="2" transform="rotate(-10 12 11)"></rect>
+                    <path d="M9.5 8.5l5 5M14.5 8.5l-5 5"></path>
+                  </svg>
+                </div>
+                <div class="notif-copy">
+                  <span class="notif-title">[Tytuł okna weta]</span>
+                  <span class="notif-sub">[Wynik • Nazwa pokoju]</span>
+                </div>
+              </div>
+              <span class="badge badge-accent">00:38</span>
+            </div>
+            <div class="notif-actions">
+              <button class="btn btn-utility notif-btn">Zavetuj</button>
+              <button class="btn btn-secondary notif-btn">Podgląd</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="schema-card">
+          <div class="schema-label">
+            <span>2. Spór / Alert</span>
+            <small>Zavetowano zakład!</small>
+          </div>
+          <article class="notif-item type-vetoed">
+            <div class="notif-top">
+              <div class="notif-main">
+                <div class="notif-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 18h16l-1.5-8-4.5 4-2-7-2 7-4.5-4L4 18z"></path>
+                  </svg>
+                </div>
+                <div class="notif-copy">
+                  <span class="notif-title">[Alert sporu]</span>
+                  <span class="notif-sub">[Kto • Wypłata wstrzymana]</span>
+                </div>
+              </div>
+              <span class="badge badge-danger">SPÓR</span>
+            </div>
+            <div class="notif-actions">
+              <button class="btn notif-btn notif-btn-danger">Zobacz spór</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="schema-card">
+          <div class="schema-label">
+            <span>3. Akcja użytkownika</span>
+            <small>Rozwiąż • Obstaw • Zaproś</small>
+          </div>
+          <article class="notif-item type-bookmaker">
+            <div class="notif-top">
+              <div class="notif-main">
+                <div class="notif-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+                  </svg>
+                </div>
+                <div class="notif-copy">
+                  <span class="notif-title">[Akcja do wykonania]</span>
+                  <span class="notif-sub">[Kontekst / Nazwa zakładu]</span>
+                </div>
+              </div>
+              <span class="badge badge-lavender">BUKMACHER</span>
+            </div>
+            <div class="notif-actions">
+              <button class="btn btn-highlight notif-btn">Główna akcja</button>
+              <button class="btn btn-utility notif-btn">Pomiń</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="schema-card">
+          <div class="schema-label">
+            <span>4. Wynik / Ciche info</span>
+            <small>Rozliczenie • Dołączenie</small>
+          </div>
+          <article class="notif-item type-settled">
+            <div class="notif-top">
+              <div class="notif-main">
+                <div class="notif-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="7" rx="7" ry="3"></ellipse>
+                    <path d="M5 7v4c0 1.66 3.13 3 7 3s7-1.34 7-3V7"></path>
+                    <path d="M5 11v4c0 1.66 3.13 3 7 3s7-1.34 7-3v-4"></path>
+                  </svg>
+                </div>
+                <div class="notif-copy">
+                  <span class="notif-title">[Rozliczono / Dołączył]</span>
+                  <span class="notif-sub">[Nazwa pokoju / zakładu]</span>
+                </div>
+              </div>
+              <span class="badge badge-win">+240</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ZESTAW IKON -->
+    <section>
+      <h2 class="section-heading">6. Zestaw Ikon (Styl stołowy / zakłady)</h2>
+      <div class="icon-grid">
+        <div class="icon-tile">
+          <div class="icon-preview">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="4.5"></circle>
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path>
+            </svg>
+          </div>
+          <span class="icon-name">Żeton krupiera</span>
+          <span class="icon-use">Hostuj grę</span>
+        </div>
+
+        <div class="icon-tile">
+          <div class="icon-preview">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="9" width="11" height="11" rx="2.5"></rect>
+              <circle cx="6.8" cy="12.8" r="0.9" fill="currentColor"></circle>
+              <circle cx="10.2" cy="16.2" r="0.9" fill="currentColor"></circle>
+              <path d="M11 9V6.5A2.5 2.5 0 0 1 13.5 4h5A2.5 2.5 0 0 1 21 6.5v5a2.5 2.5 0 0 1-2.5 2.5H14"></path>
+              <circle cx="16.5" cy="8.5" r="0.9" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <span class="icon-name">Kości w grze</span>
+          <span class="icon-use">Aktywne gry</span>
+        </div>
+
+        <div class="icon-tile">
+          <div class="icon-preview">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="7" rx="7" ry="3"></ellipse>
+              <path d="M5 7v4c0 1.66 3.13 3 7 3s7-1.34 7-3V7"></path>
+              <path d="M5 11v4c0 1.66 3.13 3 7 3s7-1.34 7-3v-4"></path>
+              <path d="M12 10v8M8 9.6v8M16 9.6v8"></path>
+            </svg>
+          </div>
+          <span class="icon-name">Stos żetonów</span>
+          <span class="icon-use">Portfel / Pula</span>
+        </div>
+
+        <div class="icon-tile">
+          <div class="icon-preview">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5V3M9.5 3h5"></path>
+              <path d="M4 17a8 8 0 0 1 16 0"></path>
+              <path d="M2.5 17h19"></path>
+              <path d="M4 20h16"></path>
+            </svg>
+          </div>
+          <span class="icon-name">Dzwonek stołowy</span>
+          <span class="icon-use">Powiadomienia</span>
+        </div>
+
+        <div class="icon-tile">
+          <div class="icon-preview">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="5" width="10" height="14" rx="2" transform="rotate(-8 9 12)"></rect>
+              <rect x="10" y="5" width="10" height="14" rx="2" fill="#232032" transform="rotate(8 15 12)"></rect>
+              <path d="M15 9.5l2 2.5-2 2.5-2-2.5z" fill="currentColor"></path>
+            </svg>
+          </div>
+          <span class="icon-name">Pojedynek kart</span>
+          <span class="icon-use">Tryb 1 vs 1</span>
+        </div>
+
+        <div class="icon-tile">
+          <div class="icon-preview">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="3" width="14" height="18" rx="2.5"></rect>
+              <path d="M9.8 9.2a2.2 2.2 0 0 1 4.2.9c0 1.4-2 1.8-2 3.1"></path>
+              <circle cx="12" cy="16.4" r="0.8" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <span class="icon-name">Zakryta karta</span>
+          <span class="icon-use">Hidden Bet</span>
+        </div>
+
+        <div class="icon-tile">
+          <div class="icon-preview">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="3" width="12" height="16" rx="2" transform="rotate(-10 12 11)"></rect>
+              <path d="M9.5 8.5l5 5M14.5 8.5l-5 5"></path>
+            </svg>
+          </div>
+          <span class="icon-name">Karta Veto</span>
+          <span class="icon-use">Sprzeciw</span>
+        </div>
+
+        <div class="icon-tile">
+          <div class="icon-preview">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 18h16l-1.5-8-4.5 4-2-7-2 7-4.5-4L4 18z"></path>
+              <circle cx="4" cy="8.5" r="1.3"></circle>
+              <circle cx="12" cy="5.5" r="1.3"></circle>
+              <circle cx="20" cy="8.5" r="1.3"></circle>
+            </svg>
+          </div>
+          <span class="icon-name">Korona Jokera</span>
+          <span class="icon-use">Odznaka Krętacz</span>
+        </div>
+
+        <div class="icon-tile">
+          <div class="icon-preview">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19h16"></path>
+              <rect x="6" y="11" width="3" height="5" rx="0.8"></rect>
+              <path d="M7.5 8v3M7.5 16v2"></path>
+              <rect x="11" y="7" width="3" height="7" rx="0.8"></rect>
+              <path d="M12.5 4v3M12.5 14v3"></path>
+              <rect x="16" y="9" width="3" height="6" rx="0.8"></rect>
+              <path d="M17.5 6v3M17.5 15v2"></path>
+            </svg>
+          </div>
+          <span class="icon-name">Świece kursów</span>
+          <span class="icon-use">Historia / ROI</span>
+        </div>
+
+        <div class="icon-tile">
+          <div class="icon-preview">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="8" width="12" height="8" rx="4"></rect>
+              <circle cx="12" cy="4" r="1.6"></circle>
+              <circle cx="12" cy="20" r="1.6"></circle>
+              <circle cx="3" cy="12" r="1.6"></circle>
+              <circle cx="21" cy="12" r="1.6"></circle>
+            </svg>
+          </div>
+          <span class="icon-name">Stół graczy</span>
+          <span class="icon-use">Znajomi / Grupy</span>
+        </div>
+
+        <div class="icon-tile">
+          <div class="icon-preview">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+              <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"></path>
+              <rect x="8" y="8" width="3" height="3"></rect>
+              <rect x="13" y="8" width="3" height="3"></rect>
+              <rect x="8" y="13" width="3" height="3"></rect>
+              <path d="M14 14h2v2"></path>
+            </svg>
+          </div>
+          <span class="icon-name">Kod stołu QR</span>
+          <span class="icon-use">Dołącz kodem</span>
+        </div>
+
+        <div class="icon-tile">
+          <div class="icon-preview">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <circle cx="9" cy="7" r="2.2" fill="#232032"></circle>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <circle cx="16" cy="12" r="2.2" fill="#232032"></circle>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+              <circle cx="11" cy="17" r="2.2" fill="#232032"></circle>
+            </svg>
+          </div>
+          <span class="icon-name">Suwaki</span>
+          <span class="icon-use">Ustawienia</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PODGLĄD MOBILNY – 4 EKRANY (390px) -->
+    <section class="mockup-section">
+      <h2 class="section-heading">7. Podgląd Mobilny – 4 Ekrany (390px)</h2>
+
+      <div class="phones-row">
+        <!-- TELEFON 1: EKRAN GŁÓWNY -->
+        <div class="phone-col">
+          <div class="phone-caption">Ekran Główny</div>
+          <div class="phone-frame">
+            <div class="status-bar">
+              <span>21:37</span>
+              <span>5G • 84%</span>
+            </div>
+
+            <div class="top-bar">
+              <button class="mini-profile" title="Kliknij, aby otworzyć Profil">
+                <div class="avatar-wrap">
+                  BK
+                  <span class="status-dot"></span>
+                </div>
+                <span class="profile-nick">Bartek_99</span>
+              </button>
+
+              <div class="top-actions">
+                <div class="coin-pill" title="Twoje żetony">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="7" rx="7" ry="3"></ellipse>
+                    <path d="M5 7v4c0 1.66 3.13 3 7 3s7-1.34 7-3V7"></path>
+                    <path d="M5 11v4c0 1.66 3.13 3 7 3s7-1.34 7-3v-4"></path>
+                  </svg>
+                  <span>1 450</span>
+                </div>
+
+                <button class="btn btn-icon" aria-label="Ustawienia" title="Ustawienia">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="4" y1="7" x2="20" y2="7"></line>
+                    <circle cx="9" cy="7" r="2.2" fill="#232032"></circle>
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <circle cx="16" cy="12" r="2.2" fill="#232032"></circle>
+                    <line x1="4" y1="17" x2="20" y2="17"></line>
+                    <circle cx="11" cy="17" r="2.2" fill="#232032"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-host">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M9 12h6M12 9v6"></path>
+              </svg>
+              HOSTUJ GRĘ
+            </button>
+
+            <div class="live-widget">
+              <div class="live-row">
+                <span class="badge badge-lavender">OSTATNIA AKTYWNOŚĆ</span>
+                <span class="badge badge-primary">IMPREZA • LIVE</span>
+              </div>
+
+              <div class="live-row">
+                <div class="live-info">
+                  <div class="live-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="6" y="8" width="12" height="8" rx="4"></rect>
+                      <circle cx="12" cy="4" r="1.5"></circle>
+                      <circle cx="12" cy="20" r="1.5"></circle>
+                      <circle cx="3" cy="12" r="1.5"></circle>
+                      <circle cx="21" cy="12" r="1.5"></circle>
+                    </svg>
+                  </div>
+                  <div class="live-text">
+                    <span class="live-title">Domówka u Kuby</span>
+                    <span class="live-sub">6 graczy • 2 aktywne zakłady • 1 250 pkt</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="live-actions">
+                <button class="btn btn-highlight" onclick="document.getElementById('room-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                  Przejdź do pokoju
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="M13 6l6 6-6 6"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="hub-grid">
+              <button class="hub-tile highlight" onclick="document.getElementById('active-games-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                <span class="hub-badge">3</span>
+                <span class="hub-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="9" width="11" height="11" rx="2.5"></rect>
+                    <circle cx="6.8" cy="12.8" r="0.9" fill="currentColor"></circle>
+                    <circle cx="10.2" cy="16.2" r="0.9" fill="currentColor"></circle>
+                    <path d="M11 9V6.5A2.5 2.5 0 0 1 13.5 4h5A2.5 2.5 0 0 1 21 6.5v5a2.5 2.5 0 0 1-2.5 2.5H14"></path>
+                    <circle cx="16.5" cy="8.5" r="0.9" fill="currentColor"></circle>
+                  </svg>
+                </span>
+                <span class="hub-tile-title">Aktywne gry</span>
+              </button>
+
+              <button class="hub-tile">
+                <span class="hub-badge add-shortcut">+</span>
+                <span class="hub-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="8" width="12" height="8" rx="4"></rect>
+                    <circle cx="12" cy="4" r="1.6"></circle>
+                    <circle cx="12" cy="20" r="1.6"></circle>
+                    <circle cx="3" cy="12" r="1.6"></circle>
+                    <circle cx="21" cy="12" r="1.6"></circle>
+                  </svg>
+                </span>
+                <span class="hub-tile-title">Znajomi</span>
+              </button>
+
+              <button class="hub-tile">
+                <span class="hub-badge">68%</span>
+                <span class="hub-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19h16"></path>
+                    <rect x="6" y="11" width="3" height="5" rx="0.8"></rect>
+                    <path d="M7.5 8v3M7.5 16v2"></path>
+                    <rect x="11" y="7" width="3" height="7" rx="0.8"></rect>
+                    <path d="M12.5 4v3M12.5 14v3"></path>
+                    <rect x="16" y="9" width="3" height="6" rx="0.8"></rect>
+                    <path d="M17.5 6v3M17.5 15v2"></path>
+                  </svg>
+                </span>
+                <span class="hub-tile-title">Historia</span>
+              </button>
+
+              <button class="hub-tile" onclick="document.getElementById('notifications-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                <span class="hub-badge alert-count">8</span>
+                <span class="hub-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5V3M9.5 3h5"></path>
+                    <path d="M4 17a8 8 0 0 1 16 0"></path>
+                    <path d="M2.5 17h19"></path>
+                    <path d="M4 20h16"></path>
+                  </svg>
+                </span>
+                <span class="hub-tile-title">Powiadomienia</span>
+              </button>
+            </div>
+
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+
+        <!-- TELEFON 2: AKTYWNE GRY -->
+        <div class="phone-col" id="active-games-phone">
+          <div class="phone-caption">Aktywne gry (Lista pokoi)</div>
+          <div class="phone-frame">
+            <div class="status-bar">
+              <span>21:37</span>
+              <span>5G • 84%</span>
+            </div>
+
+            <div class="notif-header">
+              <div class="notif-header-title">
+                <button class="btn btn-icon" style="width:36px;height:36px;border-radius:10px;" aria-label="Wróć">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 18l-6-6 6-6"></path>
+                  </svg>
+                </button>
+                <span>Aktywne gry</span>
+              </div>
+
+              <button class="btn btn-icon" style="width:36px;height:36px;border-radius:10px;" aria-label="Dołącz kodem QR" title="Dołącz kodem QR">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"></path>
+                  <rect x="8" y="8" width="3" height="3"></rect>
+                  <rect x="13" y="8" width="3" height="3"></rect>
+                  <rect x="8" y="13" width="3" height="3"></rect>
+                </svg>
+              </button>
+            </div>
+
+            <div class="filter-strip" id="games-filters">
+              <button class="btn btn-pill is-active" data-mode="all">Wszystkie</button>
+              <button class="btn btn-pill" data-mode="imprezowe">Imprezowe</button>
+              <button class="btn btn-pill" data-mode="grupowe">Grupowe</button>
+              <button class="btn btn-pill" data-mode="1v1">1 vs 1</button>
+            </div>
+
+            <div class="games-list" id="games-list">
+              <button class="game-room-card has-alert" data-mode="imprezowe" onclick="document.getElementById('room-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                <div class="live-row">
+                  <div class="live-info">
+                    <div class="live-icon">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="9" width="11" height="11" rx="2.5"></rect>
+                        <circle cx="6.8" cy="12.8" r="0.9" fill="currentColor"></circle>
+                        <circle cx="10.2" cy="16.2" r="0.9" fill="currentColor"></circle>
+                        <path d="M11 9V6.5A2.5 2.5 0 0 1 13.5 4h5A2.5 2.5 0 0 1 21 6.5v5a2.5 2.5 0 0 1-2.5 2.5H14"></path>
+                      </svg>
+                    </div>
+                    <div class="live-text">
+                      <span class="live-title">Domówka u Kuby</span>
+                      <span class="live-sub">Impreza • 6 graczy</span>
+                    </div>
+                  </div>
+                  <span class="badge badge-accent">WETO 00:38</span>
+                </div>
+                <div class="game-room-footer">
+                  <div class="game-room-stats">
+                    <span>2 zakłady</span>
+                    <span>•</span>
+                    <span>1 450 pkt</span>
+                  </div>
+                  <span class="game-room-arrow">Wejdź →</span>
+                </div>
+              </button>
+
+              <button class="game-room-card" data-mode="grupowe" onclick="document.getElementById('room-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                <div class="live-row">
+                  <div class="live-info">
+                    <div class="live-icon" style="background: rgba(109, 91, 208, 0.22); color: var(--text);">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="6" y="8" width="12" height="8" rx="4"></rect>
+                        <circle cx="12" cy="4" r="1.5"></circle>
+                        <circle cx="12" cy="20" r="1.5"></circle>
+                        <circle cx="3" cy="12" r="1.5"></circle>
+                        <circle cx="21" cy="12" r="1.5"></circle>
+                      </svg>
+                    </div>
+                    <div class="live-text">
+                      <span class="live-title">Grupa Ziomki</span>
+                      <span class="live-sub">Grupowa • 5 graczy</span>
+                    </div>
+                  </div>
+                  <span class="badge badge-primary">LIVE</span>
+                </div>
+                <div class="game-room-footer">
+                  <div class="game-room-stats">
+                    <span>3 zakłady</span>
+                    <span>•</span>
+                    <span>850 pkt</span>
+                  </div>
+                  <span class="game-room-arrow">Wejdź →</span>
+                </div>
+              </button>
+
+              <button class="game-room-card" data-mode="1v1" onclick="document.getElementById('room-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                <div class="live-row">
+                  <div class="live-info">
+                    <div class="live-icon">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="5" width="10" height="14" rx="2" transform="rotate(-8 9 12)"></rect>
+                        <rect x="10" y="5" width="10" height="14" rx="2" fill="#232032" transform="rotate(8 15 12)"></rect>
+                      </svg>
+                    </div>
+                    <div class="live-text">
+                      <span class="live-title">Pojedynek z Anią</span>
+                      <span class="live-sub">1 vs 1 • 2 graczy</span>
+                    </div>
+                  </div>
+                  <span class="badge badge-lavender">1 VS 1</span>
+                </div>
+                <div class="game-room-footer">
+                  <div class="game-room-stats">
+                    <span>1 wyzwanie</span>
+                    <span>•</span>
+                    <span>200 pkt</span>
+                  </div>
+                  <span class="game-room-arrow">Wejdź →</span>
+                </div>
+              </button>
+            </div>
+
+            <button class="btn btn-secondary" style="width:100%;height:46px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"></path>
+                <rect x="8" y="8" width="3" height="3"></rect>
+                <rect x="13" y="8" width="3" height="3"></rect>
+                <rect x="8" y="13" width="3" height="3"></rect>
+              </svg>
+              Dołącz kodem pokoju
+            </button>
+
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+
+        <!-- TELEFON 3: OKNO POKOJU -->
+        <div class="phone-col" id="room-phone">
+          <div class="phone-caption">Okno Pokoju (Podgląd Rozgrywki)</div>
+          <div class="phone-frame">
+            <div class="status-bar">
+              <span>21:37</span>
+              <span>5G • 84%</span>
+            </div>
+
+            <div class="top-bar">
+              <div class="notif-header-title" style="min-width:0;">
+                <button class="btn btn-icon" style="width:36px;height:36px;border-radius:10px;" aria-label="Wróć">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 18l-6-6 6-6"></path>
+                  </svg>
+                </button>
+                <div class="room-header-info">
+                  <span class="room-name">Domówka u Kuby</span>
+                  <span class="room-sub">Impreza • 6 graczy</span>
+                </div>
+              </div>
+
+              <div class="top-actions">
+                <div class="coin-pill" style="height:36px;padding:0 10px;font-size:12px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="7" rx="7" ry="3"></ellipse>
+                    <path d="M5 7v4c0 1.66 3.13 3 7 3s7-1.34 7-3V7"></path>
+                  </svg>
+                  <span>1 450</span>
+                </div>
+                <button class="btn btn-icon" style="width:36px;height:36px;border-radius:10px;" aria-label="Kod QR pokoju" title="Zaproś kodem QR">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"></path>
+                    <rect x="8" y="8" width="3" height="3"></rect>
+                    <rect x="13" y="8" width="3" height="3"></rect>
+                    <rect x="8" y="13" width="3" height="3"></rect>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="players-strip">
+              <div class="player-chip is-leader">
+                <div class="player-mini-av">KB</div>
+                <span class="player-nick">Kuba</span>
+                <span class="player-pts">2 100</span>
+              </div>
+              <div class="player-chip">
+                <div class="player-mini-av">BK</div>
+                <span class="player-nick">Bartek</span>
+                <span class="player-pts">1 450</span>
+              </div>
+              <div class="player-chip">
+                <div class="player-mini-av">AN</div>
+                <span class="player-nick">Ania</span>
+                <span class="player-pts">980</span>
+              </div>
+              <div class="player-chip is-joker" title="Odznaka Krętacz">
+                <div class="player-mini-av">MK</div>
+                <span class="player-nick">Marek</span>
+                <span class="player-pts">420</span>
+              </div>
+            </div>
+
+            <div class="filter-strip" id="room-filters">
+              <button class="btn btn-pill is-active" data-status="all">Wszystkie</button>
+              <button class="btn btn-pill" data-status="open">Otwarte</button>
+              <button class="btn btn-pill" data-status="veto">Weto</button>
+              <button class="btn btn-pill" data-status="settled">Historia</button>
+            </div>
+
+            <div class="room-bets" id="room-bets">
+              <article class="room-bet-card is-veto" data-status="veto">
+                <div class="live-row">
+                  <span class="badge badge-accent">WETO 00:38</span>
+                  <span class="notif-time">Bukmacher: Kuba</span>
+                </div>
+                <div class="bet-q">Czy Marek zaśpiewa karaoke przed 23:00?</div>
+                <div class="odds-meta">
+                  <span>Wskazano: <strong>TAK</strong></span>
+                  <span>Pula: <strong>620 pkt</strong></span>
+                </div>
+                <div class="bet-btn-row">
+                  <button class="btn btn-highlight">OK</button>
+                  <button class="btn btn-utility">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <rect x="6" y="3" width="12" height="16" rx="2" transform="rotate(-10 12 11)"></rect>
+                      <path d="M9.5 8.5l5 5M14.5 8.5l-5 5"></path>
+                    </svg>
+                    Veto
+                  </button>
+                </div>
+              </article>
+
+              <article class="room-bet-card" data-status="open">
+                <div class="live-row">
+                  <span class="badge badge-primary">LIVE • 14m</span>
+                  <span class="badge badge-lavender">HIDDEN BET</span>
+                </div>
+                <div class="bet-q">Czy Bartek zbije dzisiaj szklankę?</div>
+                <div class="odds-bar">
+                  <div class="odds-yes" style="width: 64%;"></div>
+                  <div class="odds-no" style="width: 36%;"></div>
+                </div>
+                <div class="odds-meta">
+                  <span>TAK <strong>1.4x</strong></span>
+                  <span>Pula: <strong>1 250</strong></span>
+                  <span>NIE <strong>2.5x</strong></span>
+                </div>
+                <div class="bet-btn-row">
+                  <button class="btn btn-primary">TAK</button>
+                  <button class="btn btn-secondary">NIE</button>
+                </div>
+              </article>
+
+              <article class="room-bet-card" data-status="settled">
+                <div class="live-row">
+                  <span class="badge badge-win">WYGRANA +240</span>
+                  <span class="notif-time">Rozliczony</span>
+                </div>
+                <div class="bet-q">Pizza przyjedzie spóźniona?</div>
+              </article>
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;height:50px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="9" width="11" height="11" rx="2.5"></rect>
+                <circle cx="6.8" cy="12.8" r="0.9" fill="currentColor"></circle>
+                <circle cx="10.2" cy="16.2" r="0.9" fill="currentColor"></circle>
+                <path d="M11 9V6.5A2.5 2.5 0 0 1 13.5 4h5A2.5 2.5 0 0 1 21 6.5v5a2.5 2.5 0 0 1-2.5 2.5H14"></path>
+              </svg>
+              NOWY ZAKŁAD
+            </button>
+
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+
+        <!-- TELEFON 4: POWIADOMIENIA (8 TYPÓW) -->
+        <div class="phone-col" id="notifications-phone">
+          <div class="phone-caption">Ekran Powiadomień (8 typów)</div>
+          <div class="phone-frame">
+            <div class="status-bar">
+              <span>21:37</span>
+              <span>5G • 84%</span>
+            </div>
+
+            <div class="notif-header">
+              <div class="notif-header-title">
+                <button class="btn btn-icon" style="width:36px;height:36px;border-radius:10px;" aria-label="Wróć">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 18l-6-6 6-6"></path>
+                  </svg>
+                </button>
+                <span>Powiadomienia</span>
+              </div>
+              <span class="badge badge-accent">8 NOWYCH</span>
+            </div>
+
+            <div class="filter-strip" id="notif-filters">
+              <button class="btn btn-pill is-active" data-cat="all">Wszystkie</button>
+              <button class="btn btn-pill" data-cat="urgent">Pilne</button>
+              <button class="btn btn-pill" data-cat="game">Zakłady</button>
+              <button class="btn btn-pill" data-cat="social">Pokoje</button>
+            </div>
+
+            <div class="notif-list" id="notif-list">
+              <article class="notif-item type-bookmaker" data-cat="urgent game">
+                <div class="notif-top">
+                  <div class="notif-main">
+                    <div class="notif-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+                      </svg>
+                    </div>
+                    <div class="notif-copy">
+                      <span class="notif-title">Rozwiąż zakład</span>
+                      <span class="notif-sub">Zgłoszono koniec • „Bartek zbije szklankę”</span>
+                    </div>
+                  </div>
+                  <span class="badge badge-lavender">BUKMACHER</span>
+                </div>
+                <div class="notif-actions">
+                  <button class="btn btn-highlight notif-btn">Wskaż wynik</button>
+                  <button class="btn btn-utility notif-btn">Później</button>
+                </div>
+              </article>
+
+              <article class="notif-item type-veto-window" data-cat="urgent game">
+                <div class="notif-top">
+                  <div class="notif-main">
+                    <div class="notif-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="6" y="3" width="12" height="16" rx="2" transform="rotate(-10 12 11)"></rect>
+                        <path d="M9.5 8.5l5 5M14.5 8.5l-5 5"></path>
+                      </svg>
+                    </div>
+                    <div class="notif-copy">
+                      <span class="notif-title">Okno Weta aktywne</span>
+                      <span class="notif-sub">Kuba wskazał: TAK • Domówka u Kuby</span>
+                    </div>
+                  </div>
+                  <span class="badge badge-accent">00:38</span>
+                </div>
+                <div class="notif-actions">
+                  <button class="btn btn-utility notif-btn">Zavetuj</button>
+                  <button class="btn btn-secondary notif-btn">Podgląd</button>
+                </div>
+              </article>
+
+              <article class="notif-item type-vetoed" data-cat="urgent game">
+                <div class="notif-top">
+                  <div class="notif-main">
+                    <div class="notif-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 18h16l-1.5-8-4.5 4-2-7-2 7-4.5-4L4 18z"></path>
+                      </svg>
+                    </div>
+                    <div class="notif-copy">
+                      <span class="notif-title">Zavetowano zakład!</span>
+                      <span class="notif-sub">Marek zgłosił sprzeciw • Wypłata wstrzymana</span>
+                    </div>
+                  </div>
+                  <span class="badge badge-danger">SPÓR</span>
+                </div>
+                <div class="notif-actions">
+                  <button class="btn notif-btn notif-btn-danger">Zobacz spór</button>
+                </div>
+              </article>
+
+              <article class="notif-item type-new-bet" data-cat="game">
+                <div class="notif-top">
+                  <div class="notif-main">
+                    <div class="notif-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="9" width="11" height="11" rx="2.5"></rect>
+                        <circle cx="6.8" cy="12.8" r="0.9" fill="currentColor"></circle>
+                        <circle cx="10.2" cy="16.2" r="0.9" fill="currentColor"></circle>
+                        <path d="M11 9V6.5A2.5 2.5 0 0 1 13.5 4h5A2.5 2.5 0 0 1 21 6.5v5a2.5 2.5 0 0 1-2.5 2.5H14"></path>
+                      </svg>
+                    </div>
+                    <div class="notif-copy">
+                      <span class="notif-title">Nowy zakład w pokoju</span>
+                      <span class="notif-sub">„Kto spóźni się na kręgle?” • 15m</span>
+                    </div>
+                  </div>
+                  <span class="notif-time">1m</span>
+                </div>
+                <div class="notif-actions">
+                  <button class="btn btn-primary notif-btn">Obstaw</button>
+                </div>
+              </article>
+
+              <article class="notif-item type-settled" data-cat="game">
+                <div class="notif-top">
+                  <div class="notif-main">
+                    <div class="notif-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <ellipse cx="12" cy="7" rx="7" ry="3"></ellipse>
+                        <path d="M5 7v4c0 1.66 3.13 3 7 3s7-1.34 7-3V7"></path>
+                        <path d="M5 11v4c0 1.66 3.13 3 7 3s7-1.34 7-3v-4"></path>
+                      </svg>
+                    </div>
+                    <div class="notif-copy">
+                      <span class="notif-title">Zakończono zakład</span>
+                      <span class="notif-sub">Wygrałeś w „Karaoke o północy”</span>
+                    </div>
+                  </div>
+                  <span class="badge badge-win">+240</span>
+                </div>
+              </article>
+
+              <article class="notif-item type-room" data-cat="social">
+                <div class="notif-top">
+                  <div class="notif-main">
+                    <div class="notif-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="6" y="8" width="12" height="8" rx="4"></rect>
+                        <circle cx="12" cy="4" r="1.5"></circle>
+                        <circle cx="12" cy="20" r="1.5"></circle>
+                        <circle cx="3" cy="12" r="1.5"></circle>
+                        <circle cx="21" cy="12" r="1.5"></circle>
+                      </svg>
+                    </div>
+                    <div class="notif-copy">
+                      <span class="notif-title">Dodano Cię do pokoju</span>
+                      <span class="notif-sub">Ania dodała Cię do „Ekipa z Piątku”</span>
+                    </div>
+                  </div>
+                  <span class="notif-time">4m</span>
+                </div>
+                <div class="notif-actions">
+                  <button class="btn btn-secondary notif-btn">Wejdź do pokoju</button>
+                </div>
+              </article>
+
+              <article class="notif-item type-friend" data-cat="social">
+                <div class="notif-top">
+                  <div class="notif-main">
+                    <div class="notif-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="8" r="3.5"></circle>
+                        <path d="M3 19v-1a5 5 0 0 1 10 0v1"></path>
+                        <path d="M18 8v6M15 11h6"></path>
+                      </svg>
+                    </div>
+                    <div class="notif-copy">
+                      <span class="notif-title">Zaproszenie do znajomych</span>
+                      <span class="notif-sub">@ola_k chce Cię dodać</span>
+                    </div>
+                  </div>
+                  <span class="notif-time">9m</span>
+                </div>
+                <div class="notif-actions">
+                  <button class="btn btn-highlight notif-btn">Akceptuj</button>
+                  <button class="btn btn-utility notif-btn" aria-label="Odrzuć">✕</button>
+                </div>
+              </article>
+
+              <article class="notif-item type-quiet" data-cat="social">
+                <div class="notif-top">
+                  <div class="notif-main">
+                    <div class="notif-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"></path>
+                        <circle cx="12" cy="12" r="2"></circle>
+                      </svg>
+                    </div>
+                    <div class="notif-copy">
+                      <span class="notif-title">Kamil dołączył do pokoju</span>
+                      <span class="notif-sub">Domówka u Kuby • przez kod QR</span>
+                    </div>
+                  </div>
+                  <span class="notif-time">14m</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('notif-filters').addEventListener('click', (event) => {
+      const pill = event.target.closest('.btn-pill');
+      if (!pill) return;
+      document.querySelectorAll('#notif-filters .btn-pill').forEach((btn) => btn.classList.remove('is-active'));
+      pill.classList.add('is-active');
+
+      const cat = pill.dataset.cat;
+      document.querySelectorAll('#notif-list .notif-item').forEach((item) => {
+        const categories = item.dataset.cat.split(' ');
+        item.classList.toggle('is-hidden', cat !== 'all' && !categories.includes(cat));
+      });
+    });
+
+    document.getElementById('room-filters').addEventListener('click', (event) => {
+      const pill = event.target.closest('.btn-pill');
+      if (!pill) return;
+      document.querySelectorAll('#room-filters .btn-pill').forEach((btn) => btn.classList.remove('is-active'));
+      pill.classList.add('is-active');
+
+      const status = pill.dataset.status;
+      document.querySelectorAll('#room-bets .room-bet-card').forEach((card) => {
+        card.classList.toggle('is-hidden', status !== 'all' && card.dataset.status !== status);
+      });
+    });
+
+    document.getElementById('games-filters').addEventListener('click', (event) => {
+      const pill = event.target.closest('.btn-pill');
+      if (!pill) return;
+      document.querySelectorAll('#games-filters .btn-pill').forEach((btn) => btn.classList.remove('is-active'));
+      pill.classList.add('is-active');
+
+      const mode = pill.dataset.mode;
+      document.querySelectorAll('#games-list .game-room-card').forEach((card) => {
+        card.classList.toggle('is-hidden', mode !== 'all' && card.dataset.mode !== mode);
+      });
+    });
+
+    const hiddenToggle = document.getElementById('hidden-bet-toggle');
+    hiddenToggle.addEventListener('click', () => {
+      const isOn = hiddenToggle.classList.toggle('is-on');
+      hiddenToggle.setAttribute('aria-checked', String(isOn));
+    });
+
+    document.getElementById('stake-chips').addEventListener('click', (event) => {
+      const chip = event.target.closest('.stake-chip');
+      if (!chip) return;
+      document.querySelectorAll('#stake-chips .stake-chip').forEach((btn) => btn.classList.remove('is-active'));
+      chip.classList.add('is-active');
+    });
+
+    const themes = {
+      violet: {
+        name: 'Crisp Dark Violet',
+        mode: 'dark',
+        tokens: {
+          bg: '#0D0B16', surface: '#161322', surfaceElevated: '#201C31',
+          primary: '#5235C4', primaryHover: '#6245D6',
+          secondary: '#D2BCFA', secondaryHover: '#DFCEFC', onSecondary: '#0D0B16',
+          secondaryMuted: '#2D2745', secondaryMutedHover: '#393256',
+          accent: '#9333EA', text: '#F5F3FA', textMuted: '#A39BB8',
+          success: '#34D399', danger: '#F45B69'
+        }
+      },
+      paper: {
+        name: 'Clean Paper + Indigo',
+        mode: 'light',
+        tokens: {
+          bg: '#F8F9FC', surface: '#FFFFFF', surfaceElevated: '#F1F3F9',
+          primary: '#4F46E5', primaryHover: '#4338CA',
+          secondary: '#1E1B4B', secondaryHover: '#312E81', onSecondary: '#FFFFFF',
+          secondaryMuted: '#E8EAF6', secondaryMutedHover: '#DCE0F5',
+          accent: '#7C3AED', text: '#111827', textMuted: '#64748B',
+          success: '#10B981', danger: '#E11D48'
+        }
+      },
+      terracotta: {
+        name: 'Warm Cream + Terracotta',
+        mode: 'light',
+        tokens: {
+          bg: '#FAF6F0', surface: '#FFFFFF', surfaceElevated: '#F2EAE0',
+          primary: '#D95D24', primaryHover: '#C24E19',
+          secondary: '#2B1D14', secondaryHover: '#3F2B1E', onSecondary: '#FAF6F0',
+          secondaryMuted: '#EFE4D6', secondaryMutedHover: '#E5D5C1',
+          accent: '#B45309', text: '#1F1611', textMuted: '#78685C',
+          success: '#15803D', danger: '#DC2626'
+        }
+      },
+      cobalt: {
+        name: 'Sunlit Mint + Cobalt',
+        mode: 'light',
+        tokens: {
+          bg: '#F4F7F6', surface: '#FFFFFF', surfaceElevated: '#E8F0EE',
+          primary: '#1D4ED8', primaryHover: '#1E40AF',
+          secondary: '#0F172A', secondaryHover: '#1E293B', onSecondary: '#FFFFFF',
+          secondaryMuted: '#E2ECE9', secondaryMutedHover: '#D3E3DE',
+          accent: '#0D9488', text: '#0F172A', textMuted: '#526375',
+          success: '#059669', danger: '#E11D48'
+        }
+      },
+      espresso: {
+        name: 'Espresso + Amber',
+        mode: 'dark',
+        tokens: {
+          bg: '#120E0B', surface: '#1B1511', surfaceElevated: '#261E18',
+          primary: '#D95D1E', primaryHover: '#EA6B2A',
+          secondary: '#F5D5B0', secondaryHover: '#FBE3C7', onSecondary: '#120E0B',
+          secondaryMuted: '#33271F', secondaryMutedHover: '#423329',
+          accent: '#E58E26', text: '#F7F1EB', textMuted: '#A8978A',
+          success: '#4ADE80', danger: '#F87171'
+        }
+      },
+      forest: {
+        name: 'Midnight Forest + Gold',
+        mode: 'dark',
+        tokens: {
+          bg: '#091311', surface: '#101E1B', surfaceElevated: '#182B27',
+          primary: '#0F766E', primaryHover: '#118C82',
+          secondary: '#E9C97B', secondaryHover: '#F2D896', onSecondary: '#091311',
+          secondaryMuted: '#1E3530', secondaryMutedHover: '#28453E',
+          accent: '#D99B26', text: '#F0F7F4', textMuted: '#8CA8A0',
+          success: '#34D399', danger: '#F87171'
+        }
+      },
+      sage: {
+        name: 'Warm Sand + Sage',
+        mode: 'light',
+        tokens: {
+          bg: '#F7F4EE', surface: '#FFFFFF', surfaceElevated: '#EDE8DF',
+          primary: '#2E6F5E', primaryHover: '#245A4C',
+          secondary: '#1E2421', secondaryHover: '#2E3833', onSecondary: '#F7F4EE',
+          secondaryMuted: '#E4EFEA', secondaryMutedHover: '#D4E6DE',
+          accent: '#65A30D', text: '#1E2421', textMuted: '#65706B',
+          success: '#15803D', danger: '#DC2626'
+        }
+      },
+      berry: {
+        name: 'Blush Cream + Berry',
+        mode: 'light',
+        tokens: {
+          bg: '#FDF7F8', surface: '#FFFFFF', surfaceElevated: '#F6EBEF',
+          primary: '#BE185D', primaryHover: '#9D174D',
+          secondary: '#261420', secondaryHover: '#3B1F32', onSecondary: '#FFFFFF',
+          secondaryMuted: '#F5E1EA', secondaryMutedHover: '#ECCFDB',
+          accent: '#7E22CE', text: '#1F1219', textMuted: '#785E6C',
+          success: '#059669', danger: '#E11D48'
+        }
+      },
+      swiss: {
+        name: 'Swiss Mono + Red',
+        mode: 'light',
+        tokens: {
+          bg: '#FAFAFA', surface: '#FFFFFF', surfaceElevated: '#F0F0F2',
+          primary: '#18181B', primaryHover: '#27272A',
+          secondary: '#DC2626', secondaryHover: '#B91C1C', onSecondary: '#FFFFFF',
+          secondaryMuted: '#E4E4E7', secondaryMutedHover: '#D4D4D8',
+          accent: '#DC2626', text: '#09090B', textMuted: '#71717A',
+          success: '#16A34A', danger: '#DC2626'
+        }
+      },
+      navy: {
+        name: 'Slate Navy + Gold',
+        mode: 'dark',
+        tokens: {
+          bg: '#0B1220', surface: '#121C30', surfaceElevated: '#1A2742',
+          primary: '#2563EB', primaryHover: '#3B82F6',
+          secondary: '#FDE68A', secondaryHover: '#FEF3C7', onSecondary: '#0B1220',
+          secondaryMuted: '#1E2D4A', secondaryMutedHover: '#283B61',
+          accent: '#EAB308', text: '#F1F5F9', textMuted: '#94A3B8',
+          success: '#34D399', danger: '#F87171'
+        }
+      },
+      coral: {
+        name: 'Charcoal + Coral',
+        mode: 'dark',
+        tokens: {
+          bg: '#121215', surface: '#1B1B20', surfaceElevated: '#25252C',
+          primary: '#E11D48', primaryHover: '#F43F5E',
+          secondary: '#FECDD3', secondaryHover: '#FFE4E6', onSecondary: '#121215',
+          secondaryMuted: '#2C2428', secondaryMutedHover: '#3A2E34',
+          accent: '#FB7185', text: '#F4F4F5', textMuted: '#A1A1AA',
+          success: '#34D399', danger: '#FB7185'
+        }
+      },
+      lime: {
+        name: 'Obsidian + Electric Lime',
+        mode: 'dark',
+        tokens: {
+          bg: '#101211', surface: '#171B19', surfaceElevated: '#212724',
+          primary: '#4D7C0F', primaryHover: '#65A30D',
+          secondary: '#BEF264', secondaryHover: '#D9F99D', onSecondary: '#101211',
+          secondaryMuted: '#232B24', secondaryMutedHover: '#2E3930',
+          accent: '#16A34A', text: '#F3F6F4', textMuted: '#98A69E',
+          success: '#4ADE80', danger: '#F87171'
+        }
+      }
+    };
+
+    function applyTheme(key) {
+      const theme = themes[key];
+      if (!theme) return;
+      const root = document.documentElement;
+      const t = theme.tokens;
+
+      document.body.dataset.mode = theme.mode;
+      root.style.setProperty('--bg', t.bg);
+      root.style.setProperty('--surface', t.surface);
+      root.style.setProperty('--surface-elevated', t.surfaceElevated);
+      root.style.setProperty('--primary', t.primary);
+      root.style.setProperty('--primary-hover', t.primaryHover);
+      root.style.setProperty('--secondary', t.secondary);
+      root.style.setProperty('--secondary-hover', t.secondaryHover);
+      root.style.setProperty('--on-secondary', t.onSecondary);
+      root.style.setProperty('--secondary-muted', t.secondaryMuted);
+      root.style.setProperty('--secondary-muted-hover', t.secondaryMutedHover);
+      root.style.setProperty('--accent', t.accent);
+      root.style.setProperty('--text', t.text);
+      root.style.setProperty('--text-muted', t.textMuted);
+      root.style.setProperty('--success', t.success);
+      root.style.setProperty('--danger', t.danger);
+
+      document.getElementById('active-theme-title').textContent = theme.name;
+      document.getElementById('palette-heading').textContent = `1. Paleta Kolorów (${theme.name})`;
+
+      document.querySelectorAll('#color-grid .color-swatch-card').forEach((card) => {
+        const token = card.dataset.token;
+        const hex = t[token];
+        if (!hex) return;
+        card.querySelector('.swatch-square').style.background = hex;
+        card.querySelector('.swatch-hex').textContent = hex;
+      });
+    }
+
+    document.getElementById('palette-switcher').addEventListener('click', (event) => {
+      const btn = event.target.closest('.palette-btn');
+      if (!btn) return;
+      document.querySelectorAll('#palette-switcher .palette-btn').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      applyTheme(btn.dataset.theme);
+    });
+  </script>
+</body>
+</html>
