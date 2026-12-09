@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WannaBet – UI Toolkit &amp; Ekran Startowy (Clean Violet)</title>
+  <title>WannaBet – Design System &amp; UI Toolkit (Soft Violet)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -12,18 +12,150 @@
   />
   <style>
     :root {
-      --text: #FFFFFF;
-      --bg: #090418;
-      --surface: #130E24;
-      --surface-elevated: #1B1530;
-      --primary: #441DAF;
-      --primary-hover: #5326CC;
-      --secondary: #D8A8FF;
-      --secondary-muted: #3A2C4F;
-      --secondary-muted-hover: #493863;
-      --accent: #A500FF;
-      --text-muted: rgba(255, 255, 255, 0.65);
-      --border-subtle: rgba(216, 168, 255, 0.12);
+      /* Zbalansowana paleta domyślna (Crisp Dark Violet) */
+      --text: #F5F3FA;
+      --text-muted: #A39BB8;
+      --bg: #0D0B16;
+      --surface: #161322;
+      --surface-elevated: #201C31;
+      --primary: #5235C4;
+      --primary-hover: #6245D6;
+      --secondary: #D2BCFA;
+      --secondary-hover: #DFCEFC;
+      --on-secondary: #0D0B16;
+      --secondary-muted: #2D2745;
+      --secondary-muted-hover: #393256;
+      --accent: #9333EA;
+      --accent-soft: rgba(147, 51, 234, 0.22);
+      --success: #34D399;
+      --success-soft: rgba(52, 211, 153, 0.16);
+      --danger: #F45B69;
+      --danger-soft: rgba(244, 91, 105, 0.18);
+      --border-subtle: rgba(210, 188, 250, 0.13);
+      --border-hover: rgba(210, 188, 250, 0.30);
+      --phone-shadow: 0 20px 48px rgba(0, 0, 0, 0.48);
+      --indicator-bg: rgba(241, 238, 247, 0.20);
+      --badge-win-text: #6EE7B7;
+      --badge-primary-text: #F5F3FA;
+      --badge-lavender-bg: rgba(210, 188, 250, 0.15);
+      --badge-lavender-text: var(--secondary);
+      --danger-text: #FDA4AF;
+    }
+
+    /* Tryb jasny (białe / kremowe tło) – dopracowane kontrasty i cienie */
+    body[data-mode="light"] {
+      --border-subtle: rgba(15, 23, 42, 0.10);
+      --border-hover: rgba(15, 23, 42, 0.24);
+      --phone-shadow: 0 18px 44px rgba(15, 23, 42, 0.12);
+      --indicator-bg: rgba(15, 23, 42, 0.18);
+      --badge-win-text: #047857;
+      --badge-primary-text: var(--primary);
+      --badge-lavender-bg: var(--surface-elevated);
+      --badge-lavender-text: var(--text);
+      --danger-text: var(--danger);
+    }
+
+    body[data-mode="light"] .badge-primary {
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      border-color: color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+
+    body[data-mode="light"] .btn-utility {
+      border-color: rgba(15, 23, 42, 0.18);
+      color: var(--text);
+    }
+
+    body[data-mode="light"] .btn-utility:hover {
+      background: var(--surface-elevated);
+      border-color: var(--primary);
+    }
+
+    body[data-mode="light"] .notif-item.type-quiet {
+      background: var(--surface-elevated);
+      border-left-color: rgba(15, 23, 42, 0.18);
+    }
+
+    body[data-mode="light"] .schema-card {
+      background: var(--surface-elevated);
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+
+    body[data-mode="light"] .swatch-square {
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+
+    body[data-mode="light"] .wb-input {
+      background: var(--surface);
+      border-color: rgba(15, 23, 42, 0.18);
+    }
+
+    body[data-mode="light"] .btn-icon {
+      color: var(--text);
+    }
+
+    body[data-mode="light"] .hub-icon,
+    body[data-mode="light"] .icon-preview,
+    body[data-mode="light"] .live-icon,
+    body[data-mode="light"] .notif-icon {
+      color: var(--primary);
+    }
+
+    body[data-mode="light"] .hub-tile.highlight .hub-icon {
+      color: #FFFFFF;
+    }
+
+    /* Przełącznik 6 palet kolorystycznych */
+    .palette-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .palette-btn {
+      appearance: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 9999px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .palette-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-hover);
+    }
+
+    .palette-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .palette-dots {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .palette-dots i {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      margin-left: -3px;
+    }
+
+    .palette-dots i:first-child {
+      margin-left: 0;
     }
 
     * {
@@ -45,7 +177,7 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 32px;
+      gap: 34px;
     }
 
     header {
@@ -61,9 +193,7 @@
     }
 
     header h1 .accent-word {
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--secondary);
     }
 
     header p {
@@ -71,11 +201,21 @@
       font-size: 13px;
     }
 
-    /* TOOLKIT – 1. Kolory (kwadraty) + Typografia (skala wielkości) */
+    .section-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 12px;
+    }
+
+    /* 1. PALETA KOLORÓW (kwadraty) + TYPOGRAFIA */
     .foundations-wrap {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 20px;
     }
 
     .color-grid {
@@ -98,7 +238,7 @@
       width: 44px;
       height: 44px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       flex-shrink: 0;
     }
 
@@ -113,7 +253,7 @@
       font-family: 'Space Grotesk', sans-serif;
       font-size: 13px;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--text);
     }
 
     .swatch-hex {
@@ -153,9 +293,9 @@
     }
 
     .font-specimen {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--text);
     }
 
     .font-specimen.is-sg { font-family: 'Space Grotesk', sans-serif; }
@@ -164,7 +304,7 @@
     .type-scale-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .type-row {
@@ -180,153 +320,12 @@
 
     .type-meta {
       font-size: 11px;
-      color: var(--secondary);
+      color: var(--text-muted);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    /* TOOLKIT – Formularze, Stawki i Zaokrąglenia */
-    .forms-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .wb-input-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .wb-label {
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--secondary);
-    }
-
-    .wb-input {
-      height: 44px;
-      width: 100%;
-      padding: 0 14px;
-      border-radius: 12px;
-      background: var(--bg);
-      border: 1px solid rgba(216, 168, 255, 0.22);
-      color: #FFFFFF;
-      font-family: 'Ubuntu', sans-serif;
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.16s ease;
-    }
-
-    .wb-input:focus {
-      border-color: var(--accent);
-    }
-
-    .wb-toggle-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--bg);
-      border: 1px solid var(--border-subtle);
-      cursor: pointer;
-    }
-
-    .wb-switch {
-      width: 44px;
-      height: 24px;
-      border-radius: 9999px;
-      background: var(--secondary-muted);
-      position: relative;
-      transition: background-color 0.18s ease;
-      flex-shrink: 0;
-    }
-
-    .wb-switch::after {
-      content: '';
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      transition: transform 0.18s ease;
-    }
-
-    .wb-toggle-row.is-on .wb-switch {
-      background: var(--accent);
-    }
-
-    .wb-toggle-row.is-on .wb-switch::after {
-      transform: translateX(20px);
-    }
-
-    .stake-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .stake-chip {
-      height: 38px;
-      padding: 0 14px;
-      border-radius: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border-subtle);
-      color: #FFFFFF;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      transition: background-color 0.16s ease, border-color 0.16s ease;
-    }
-
-    .stake-chip.is-active {
-      background: var(--primary);
-      border-color: var(--primary);
-    }
-
-    .stake-chip.is-allin.is-active {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .radius-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .radius-sample {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .radius-box {
-      width: 44px;
-      height: 44px;
-      background: var(--surface-elevated);
-      border: 1.5px solid var(--secondary);
-    }
-
-    .section-heading {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      color: var(--secondary);
-      margin-bottom: 12px;
-    }
-
-    /* TOOLKIT – 4 typy przycisków */
+    /* 3. PRZYCISKI (4 typy – matowe, bez neonowej poświaty) */
     .toolkit-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -363,7 +362,6 @@
       gap: 10px;
     }
 
-    /* Wspólna baza przycisków */
     .btn {
       appearance: none;
       cursor: pointer;
@@ -376,18 +374,18 @@
       font-weight: 700;
       text-decoration: none;
       user-select: none;
-      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease;
     }
 
     .btn:hover {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
 
     .btn:active {
       transform: translateY(0) scale(0.98);
     }
 
-    /* 1. Primary */
+    /* 1. Primary – bez kolorowego rozmycia */
     .btn-primary {
       height: 48px;
       padding: 0 20px;
@@ -395,12 +393,11 @@
       background: var(--primary);
       color: #FFFFFF;
       font-size: 15px;
-      box-shadow: 0 6px 18px rgba(68, 29, 175, 0.38);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
 
     .btn-primary:hover {
       background: var(--primary-hover);
-      box-shadow: 0 10px 24px rgba(68, 29, 175, 0.48);
     }
 
     /* 2. Secondary */
@@ -409,7 +406,7 @@
       padding: 0 18px;
       border-radius: 12px;
       background: var(--secondary-muted);
-      color: #FFFFFF;
+      color: var(--text);
       font-family: 'Ubuntu', sans-serif;
       font-weight: 500;
       font-size: 14px;
@@ -419,21 +416,21 @@
       background: var(--secondary-muted-hover);
     }
 
-    /* 3. Highlight / Action (Lawendowy wysoki kontrast) */
+    /* 3. Highlight */
     .btn-highlight {
       height: 48px;
       padding: 0 18px;
       border-radius: 12px;
       background: var(--secondary);
-      color: var(--bg);
+      color: var(--on-secondary);
       font-size: 14px;
     }
 
     .btn-highlight:hover {
-      background: #E4C2FF;
+      background: var(--secondary-hover);
     }
 
-    /* 4. Settings / Utility (Ikonowy + subtelny Ghost) */
+    /* 4. Settings & Utility */
     .btn-icon {
       width: 44px;
       height: 44px;
@@ -444,8 +441,8 @@
     }
 
     .btn-icon:hover {
-      border-color: rgba(216, 168, 255, 0.38);
-      color: #FFFFFF;
+      border-color: var(--border-hover);
+      color: var(--text);
     }
 
     .btn-utility {
@@ -453,7 +450,7 @@
       padding: 0 14px;
       border-radius: 12px;
       background: transparent;
-      border: 1px solid rgba(216, 168, 255, 0.22);
+      border: 1px solid rgba(200, 185, 232, 0.20);
       color: var(--secondary);
       font-family: 'Ubuntu', sans-serif;
       font-weight: 500;
@@ -461,11 +458,10 @@
     }
 
     .btn-utility:hover {
-      background: rgba(216, 168, 255, 0.08);
+      background: rgba(200, 185, 232, 0.08);
       border-color: var(--secondary);
     }
 
-    /* Filtry (kompaktowy wariant Secondary) */
     .btn-pill {
       height: 32px;
       padding: 0 10px;
@@ -486,12 +482,145 @@
       font-weight: 700;
     }
 
-    /* TOOLKIT – Badge & Powiadomienia */
+    /* 4. FORMULARZE, STAWKI I ZAOKRĄGLENIA */
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .wb-input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .wb-label {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .wb-input {
+      height: 44px;
+      width: 100%;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid rgba(200, 185, 232, 0.18);
+      color: var(--text);
+      font-family: 'Ubuntu', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .wb-input:focus {
+      border-color: var(--primary);
+    }
+
+    .wb-toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+    }
+
+    .wb-switch {
+      width: 44px;
+      height: 24px;
+      border-radius: 9999px;
+      background: var(--secondary-muted);
+      position: relative;
+      transition: background-color 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .wb-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--text);
+      transition: transform 0.18s ease;
+    }
+
+    .wb-toggle-row.is-on .wb-switch {
+      background: var(--primary);
+    }
+
+    .wb-toggle-row.is-on .wb-switch::after {
+      transform: translateX(20px);
+    }
+
+    .stake-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stake-chip {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .stake-chip.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .stake-chip.is-allin.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #111019;
+    }
+
+    .radius-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .radius-sample {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .radius-box {
+      width: 44px;
+      height: 44px;
+      background: var(--surface-elevated);
+      border: 1.5px solid rgba(200, 185, 232, 0.45);
+    }
+
+    /* 5. BADGE I SCHEMATY POWIADOMIEŃ */
     .badges-bar {
       background: var(--surface);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 16px 18px;
+      padding: 14px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -506,34 +635,82 @@
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.4px;
-      padding: 5px 10px;
-      border-radius: 8px;
+      padding: 4px 9px;
+      border-radius: 7px;
     }
 
     .badge-accent {
       background: var(--accent);
+      border: 1px solid rgba(210, 188, 250, 0.22);
       color: #FFFFFF;
     }
 
     .badge-primary {
-      background: rgba(68, 29, 175, 0.45);
-      border: 1px solid rgba(216, 168, 255, 0.22);
-      color: #FFFFFF;
+      background: color-mix(in srgb, var(--primary) 26%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary) 42%, transparent);
+      color: var(--badge-primary-text);
     }
 
     .badge-lavender {
-      background: rgba(216, 168, 255, 0.16);
-      color: var(--secondary);
+      background: var(--badge-lavender-bg);
+      color: var(--badge-lavender-text);
+    }
+
+    .badge-danger {
+      background: var(--danger);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .badge-win {
+      background: var(--success-soft);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      color: var(--badge-win-text);
     }
 
     .badge-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: #FFFFFF;
     }
 
-    /* TOOLKIT – Autorskie ikony hazardowo-imprezowe */
+    .notif-schemas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .schema-card {
+      background: rgba(25, 23, 36, 0.55);
+      border: 1px dashed rgba(200, 185, 232, 0.18);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .schema-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--secondary);
+      padding: 0 2px;
+    }
+
+    .schema-label small {
+      font-family: 'Ubuntu', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* 6. AUTORSKIE IKONY */
     .icon-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
@@ -555,7 +732,7 @@
 
     .icon-tile:hover {
       transform: translateY(-2px);
-      border-color: rgba(216, 168, 255, 0.35);
+      border-color: var(--border-hover);
     }
 
     .icon-preview {
@@ -572,7 +749,7 @@
       font-family: 'Space Grotesk', sans-serif;
       font-size: 12px;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--text);
     }
 
     .icon-use {
@@ -580,12 +757,39 @@
       color: var(--text-muted);
     }
 
-    /* MAKIETA TELEFONU – Ekran Główny / Karta Startowa */
+    /* 7. MAKIETY TELEFONU – JEDNAKOWY ROZMIAR 390px */
     .mockup-section {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
+    }
+
+    .phones-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 28px;
+      width: 100%;
+    }
+
+    .phone-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 390px;
+      max-width: 100%;
+      flex: 0 0 390px;
+    }
+
+    .phone-caption {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
     }
 
     .phone-frame {
@@ -593,13 +797,13 @@
       max-width: 100%;
       min-height: 760px;
       background: var(--bg);
-      border: 2px solid rgba(216, 168, 255, 0.22);
+      border: 1.5px solid var(--border-hover);
       border-radius: 36px;
       padding: 14px 18px 18px;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: var(--phone-shadow);
     }
 
     .status-bar {
@@ -627,12 +831,12 @@
       border-radius: 14px;
       padding: 6px 12px 6px 6px;
       cursor: pointer;
-      color: #FFFFFF;
+      color: var(--text);
       transition: border-color 0.18s ease, background-color 0.18s ease;
     }
 
     .mini-profile:hover {
-      border-color: var(--secondary);
+      border-color: var(--border-hover);
       background: var(--surface-elevated);
     }
 
@@ -641,7 +845,7 @@
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
+      background: var(--primary);
       display: grid;
       place-items: center;
       font-family: 'Space Grotesk', sans-serif;
@@ -657,7 +861,7 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: #22C55E;
+      background: var(--success);
       border: 2px solid var(--surface);
     }
 
@@ -688,24 +892,23 @@
       color: var(--secondary);
     }
 
-    /* Hero CTA – HOSTUJ GRĘ */
     .btn-host {
-      height: 60px;
+      height: 58px;
       width: 100%;
       border-radius: 16px;
       font-size: 17px;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.6px;
     }
 
-    /* Kompaktowe powiadomienie na żywo */
+    /* Ostatnia aktywność */
     .live-widget {
       background: var(--surface);
-      border: 1px solid rgba(165, 0, 255, 0.35);
+      border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 12px 14px;
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .live-row {
@@ -726,7 +929,7 @@
       width: 38px;
       height: 38px;
       border-radius: 11px;
-      background: rgba(165, 0, 255, 0.18);
+      background: var(--surface-elevated);
       color: var(--secondary);
       display: grid;
       place-items: center;
@@ -773,20 +976,13 @@
 
     .live-actions .btn-highlight {
       flex: 1;
-      height: 36px;
+      height: 38px;
       padding: 0 12px;
       font-size: 13px;
-      border-radius: 9px;
+      border-radius: 10px;
     }
 
-    .live-actions .btn-utility {
-      height: 36px;
-      padding: 0 12px;
-      font-size: 12px;
-      border-radius: 9px;
-    }
-
-    /* 4 Moduły 2x2: Aktywne gry, Znajomi, Historia, Powiadomienia */
+    /* 4 kafelki 2x2 */
     .hub-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -805,14 +1001,14 @@
       justify-content: center;
       gap: 10px;
       cursor: pointer;
-      color: #FFFFFF;
+      color: var(--text);
       transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
     }
 
     .hub-tile:hover {
       transform: translateY(-2px);
       background: var(--surface-elevated);
-      border-color: rgba(216, 168, 255, 0.35);
+      border-color: var(--border-hover);
     }
 
     .hub-icon {
@@ -839,13 +1035,13 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 9999px;
-      background: rgba(216, 168, 255, 0.15);
-      color: var(--secondary);
+      background: var(--badge-lavender-bg);
+      color: var(--badge-lavender-text);
     }
 
     .hub-badge.add-shortcut {
       background: var(--secondary);
-      color: var(--bg);
+      color: var(--on-secondary);
     }
 
     .hub-badge.alert-count {
@@ -863,39 +1059,11 @@
       width: 110px;
       height: 4px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.22);
+      background: var(--indicator-bg);
       margin: auto auto 0;
     }
 
-    /* Ekrany telefonu obok siebie – jednakowa szerokość 390px */
-    .phones-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: stretch;
-      gap: 28px;
-      width: 100%;
-    }
-
-    .phone-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      width: 390px;
-      max-width: 100%;
-      flex: 0 0 390px;
-    }
-
-    .phone-caption {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 0.4px;
-    }
-
-    /* Ekran Powiadomień */
+    /* Lista powiadomień */
     .notif-header {
       display: flex;
       align-items: center;
@@ -908,14 +1076,14 @@
       align-items: center;
       gap: 8px;
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
     }
 
     .notif-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
     .notif-item {
@@ -923,51 +1091,34 @@
       border: 1px solid var(--border-subtle);
       border-left: 3px solid transparent;
       border-radius: 14px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      transition: border-color 0.16s ease, background-color 0.16s ease;
+      gap: 8px;
+      transition: background-color 0.16s ease;
     }
 
     .notif-item:hover {
       background: var(--surface-elevated);
     }
 
-    /* Warianty priorytetów powiadomień */
-    .notif-item.type-bookmaker {
-      border-left-color: var(--secondary);
-    }
-
-    .notif-item.type-veto-window {
-      border-color: rgba(165, 0, 255, 0.35);
-      border-left-color: var(--accent);
-    }
-
+    .notif-item.type-bookmaker { border-left-color: var(--secondary); }
+    .notif-item.type-veto-window { border-left-color: var(--accent); }
     .notif-item.type-vetoed {
-      border-color: rgba(244, 63, 94, 0.38);
-      border-left-color: #F43F5E;
-      background: linear-gradient(90deg, rgba(244, 63, 94, 0.10), var(--surface) 45%);
+      border-left-color: var(--danger);
+      background: linear-gradient(90deg, rgba(217, 107, 120, 0.08), var(--surface) 45%);
     }
-
-    .notif-item.type-new-bet {
-      border-left-color: var(--primary);
-    }
-
-    .notif-item.type-settled {
-      border-left-color: #22C55E;
-    }
-
+    .notif-item.type-new-bet { border-left-color: var(--primary); }
+    .notif-item.type-settled { border-left-color: var(--success); }
     .notif-item.type-room,
-    .notif-item.type-friend {
-      border-left-color: rgba(216, 168, 255, 0.5);
-    }
-
+    .notif-item.type-friend { border-left-color: rgba(200, 185, 232, 0.4); }
     .notif-item.type-quiet {
       padding: 9px 12px;
-      background: rgba(19, 14, 36, 0.65);
-      border-left-color: rgba(255, 255, 255, 0.15);
+      background: rgba(25, 23, 36, 0.6);
+      border-left-color: rgba(241, 238, 247, 0.14);
     }
+
+    .notif-item.is-hidden { display: none; }
 
     .notif-top {
       display: flex;
@@ -995,23 +1146,23 @@
     }
 
     .notif-item.type-veto-window .notif-icon {
-      background: rgba(165, 0, 255, 0.22);
-      color: #FFFFFF;
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      color: var(--accent);
     }
 
     .notif-item.type-vetoed .notif-icon {
-      background: rgba(244, 63, 94, 0.22);
-      color: #FDA4AF;
+      background: color-mix(in srgb, var(--danger) 18%, transparent);
+      color: var(--danger);
     }
 
     .notif-item.type-settled .notif-icon {
-      background: rgba(34, 197, 94, 0.16);
-      color: #4ADE80;
+      background: color-mix(in srgb, var(--success) 16%, transparent);
+      color: var(--success);
     }
 
     .notif-item.type-new-bet .notif-icon {
-      background: rgba(68, 29, 175, 0.45);
-      color: #FFFFFF;
+      background: color-mix(in srgb, var(--primary) 22%, transparent);
+      color: var(--primary);
     }
 
     .notif-copy {
@@ -1025,7 +1176,7 @@
       font-family: 'Space Grotesk', sans-serif;
       font-size: 13px;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--text);
       line-height: 1.2;
     }
 
@@ -1058,66 +1209,16 @@
     }
 
     .notif-btn-danger {
-      background: rgba(244, 63, 94, 0.20);
-      border: 1px solid rgba(244, 63, 94, 0.45);
-      color: #FDA4AF;
+      background: var(--danger-soft);
+      border: 1px solid rgba(217, 107, 120, 0.38);
+      color: var(--danger-text);
     }
 
     .notif-btn-danger:hover {
-      background: rgba(244, 63, 94, 0.32);
+      background: rgba(217, 107, 120, 0.24);
     }
 
-    .badge-danger {
-      background: #F43F5E;
-      color: #FFFFFF;
-    }
-
-    .badge-win {
-      background: rgba(34, 197, 94, 0.18);
-      color: #4ADE80;
-    }
-
-    .notif-item.is-hidden {
-      display: none;
-    }
-
-    /* TOOLKIT – Schematy powiadomień (1:1 z komponentami ekranu Powiadomień) */
-    .notif-schemas-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .schema-card {
-      background: rgba(19, 14, 36, 0.55);
-      border: 1px dashed rgba(216, 168, 255, 0.22);
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .schema-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--secondary);
-      padding: 0 2px;
-    }
-
-    .schema-label small {
-      font-family: 'Ubuntu', sans-serif;
-      font-weight: 400;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    /* EKRAN AKTYWNYCH GIER (Lista pokoi) */
+    /* Ekran Aktywnych Gier */
     .games-list {
       display: flex;
       flex-direction: column;
@@ -1135,23 +1236,21 @@
       flex-direction: column;
       gap: 10px;
       cursor: pointer;
-      color: #FFFFFF;
+      color: var(--text);
       transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
     }
 
     .game-room-card:hover {
       transform: translateY(-2px);
       background: var(--surface-elevated);
-      border-color: rgba(216, 168, 255, 0.35);
+      border-color: var(--border-hover);
     }
 
     .game-room-card.has-alert {
-      border-color: rgba(165, 0, 255, 0.42);
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
     }
 
-    .game-room-card.is-hidden {
-      display: none;
-    }
+    .game-room-card.is-hidden { display: none; }
 
     .game-room-footer {
       display: flex;
@@ -1166,26 +1265,17 @@
     .game-room-stats {
       display: flex;
       align-items: center;
-      gap: 12px;
-    }
-
-    .game-room-stats span {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      gap: 10px;
     }
 
     .game-room-arrow {
       color: var(--secondary);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
       font-size: 12px;
     }
 
-    /* OKNO POKOJU (Podgląd rozgrywki) */
+    /* Okno Pokoju */
     .room-header-info {
       display: flex;
       flex-direction: column;
@@ -1195,7 +1285,7 @@
 
     .room-name {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       line-height: 1.1;
       white-space: nowrap;
@@ -1205,8 +1295,7 @@
 
     .room-sub {
       font-size: 11px;
-      color: var(--secondary);
-      opacity: 0.85;
+      color: var(--text-muted);
     }
 
     .players-strip {
@@ -1224,11 +1313,10 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      position: relative;
     }
 
     .player-chip.is-leader {
-      border-color: rgba(216, 168, 255, 0.4);
+      border-color: rgba(200, 185, 232, 0.30);
     }
 
     .player-mini-av {
@@ -1241,22 +1329,23 @@
       font-family: 'Space Grotesk', sans-serif;
       font-size: 11px;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--text);
     }
 
     .player-chip.is-leader .player-mini-av {
       background: var(--primary);
+      color: #FFFFFF;
     }
 
     .player-chip.is-joker .player-mini-av {
-      background: rgba(244, 63, 94, 0.24);
-      color: #FDA4AF;
+      background: var(--danger-soft);
+      color: #F0A3AC;
     }
 
     .player-nick {
       font-size: 11px;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--text);
     }
 
     .player-pts {
@@ -1282,12 +1371,10 @@
     }
 
     .room-bet-card.is-veto {
-      border-color: rgba(165, 0, 255, 0.42);
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
     }
 
-    .room-bet-card.is-hidden {
-      display: none;
-    }
+    .room-bet-card.is-hidden { display: none; }
 
     .bet-q {
       font-family: 'Space Grotesk', sans-serif;
@@ -1304,13 +1391,8 @@
       display: flex;
     }
 
-    .odds-yes {
-      background: var(--primary);
-    }
-
-    .odds-no {
-      background: var(--secondary);
-    }
+    .odds-yes { background: var(--primary); }
+    .odds-no { background: var(--secondary); }
 
     .odds-meta {
       display: flex;
@@ -1319,9 +1401,7 @@
       color: var(--text-muted);
     }
 
-    .odds-meta strong {
-      color: #FFFFFF;
-    }
+    .odds-meta strong { color: var(--text); }
 
     .bet-btn-row {
       display: grid;
@@ -1340,98 +1420,149 @@
 <body>
   <main class="container">
     <header>
-      <h1>WannaBet – <span class="accent-word">Design System</span> &amp; UI Toolkit</h1>
-      <p>Paleta kolorów, typografia, komponenty, ikony oraz podgląd kluczowych ekranów (390px)</p>
+      <h1>WannaBet – <span class="accent-word" id="active-theme-title">Crisp Dark Violet</span></h1>
+      <p id="active-theme-subtitle">Przełączaj 12 gotowych wersji kolorystycznych na żywo (6 jasnych + 6 ciemnych)</p>
+      <div class="palette-switcher" id="palette-switcher">
+        <button class="palette-btn is-active" data-theme="violet">
+          <span class="palette-dots"><i style="background:#0D0B16"></i><i style="background:#5235C4"></i><i style="background:#9333EA"></i></span>
+          1. Crisp Violet
+        </button>
+        <button class="palette-btn" data-theme="paper">
+          <span class="palette-dots"><i style="background:#F8F9FC"></i><i style="background:#4F46E5"></i><i style="background:#7C3AED"></i></span>
+          2. Clean Paper
+        </button>
+        <button class="palette-btn" data-theme="terracotta">
+          <span class="palette-dots"><i style="background:#FAF6F0"></i><i style="background:#D95D24"></i><i style="background:#B45309"></i></span>
+          3. Warm Terracotta
+        </button>
+        <button class="palette-btn" data-theme="cobalt">
+          <span class="palette-dots"><i style="background:#F4F7F6"></i><i style="background:#1D4ED8"></i><i style="background:#0D9488"></i></span>
+          4. Sunlit Cobalt
+        </button>
+        <button class="palette-btn" data-theme="espresso">
+          <span class="palette-dots"><i style="background:#120E0B"></i><i style="background:#D95D1E"></i><i style="background:#F5D5B0"></i></span>
+          5. Espresso Amber
+        </button>
+        <button class="palette-btn" data-theme="forest">
+          <span class="palette-dots"><i style="background:#091311"></i><i style="background:#0F766E"></i><i style="background:#E9C97B"></i></span>
+          6. Poker Forest
+        </button>
+        <button class="palette-btn" data-theme="sage">
+          <span class="palette-dots"><i style="background:#F7F4EE"></i><i style="background:#2E6F5E"></i><i style="background:#65A30D"></i></span>
+          7. Warm Sand + Sage
+        </button>
+        <button class="palette-btn" data-theme="berry">
+          <span class="palette-dots"><i style="background:#FDF7F8"></i><i style="background:#BE185D"></i><i style="background:#7E22CE"></i></span>
+          8. Blush + Berry
+        </button>
+        <button class="palette-btn" data-theme="swiss">
+          <span class="palette-dots"><i style="background:#FAFAFA"></i><i style="background:#18181B"></i><i style="background:#DC2626"></i></span>
+          9. Swiss Mono Red
+        </button>
+        <button class="palette-btn" data-theme="navy">
+          <span class="palette-dots"><i style="background:#0B1220"></i><i style="background:#2563EB"></i><i style="background:#EAB308"></i></span>
+          10. Slate Navy + Gold
+        </button>
+        <button class="palette-btn" data-theme="coral">
+          <span class="palette-dots"><i style="background:#121215"></i><i style="background:#E11D48"></i><i style="background:#FECDD3"></i></span>
+          11. Charcoal + Coral
+        </button>
+        <button class="palette-btn" data-theme="lime">
+          <span class="palette-dots"><i style="background:#101211"></i><i style="background:#4D7C0F"></i><i style="background:#BEF264"></i></span>
+          12. Obsidian + Lime
+        </button>
+      </div>
     </header>
 
-    <!-- TOOLKIT 1: KOLORY I TYPOGRAFIA -->
+    <!-- 1. PALETA KOLORÓW -->
     <section class="foundations-wrap">
       <div>
-        <h2 class="section-heading">1. Paleta Kolorów</h2>
-        <div class="color-grid">
-          <div class="color-swatch-card">
-            <div class="swatch-square" style="background:#090418;"></div>
+        <h2 class="section-heading" id="palette-heading">1. Paleta Kolorów (Crisp Dark Violet)</h2>
+        <div class="color-grid" id="color-grid">
+          <div class="color-swatch-card" data-token="bg">
+            <div class="swatch-square" style="background:#0D0B16;"></div>
             <div class="swatch-info">
               <span class="swatch-name">Background</span>
-              <span class="swatch-hex">#090418</span>
+              <span class="swatch-hex">#0D0B16</span>
               <span class="swatch-role">Tło ekranów</span>
             </div>
           </div>
-          <div class="color-swatch-card">
-            <div class="swatch-square" style="background:#130E24;"></div>
+          <div class="color-swatch-card" data-token="surface">
+            <div class="swatch-square" style="background:#161322;"></div>
             <div class="swatch-info">
               <span class="swatch-name">Surface</span>
-              <span class="swatch-hex">#130E24</span>
+              <span class="swatch-hex">#161322</span>
               <span class="swatch-role">Karty / Kafelki</span>
             </div>
           </div>
-          <div class="color-swatch-card">
-            <div class="swatch-square" style="background:#1B1530;"></div>
+          <div class="color-swatch-card" data-token="surfaceElevated">
+            <div class="swatch-square" style="background:#201C31;"></div>
             <div class="swatch-info">
               <span class="swatch-name">Surface Elevated</span>
-              <span class="swatch-hex">#1B1530</span>
+              <span class="swatch-hex">#201C31</span>
               <span class="swatch-role">Hover / Ikony</span>
             </div>
           </div>
-          <div class="color-swatch-card">
-            <div class="swatch-square" style="background:#441DAF;"></div>
+          <div class="color-swatch-card" data-token="primary">
+            <div class="swatch-square" style="background:#5235C4;"></div>
             <div class="swatch-info">
               <span class="swatch-name">Primary</span>
-              <span class="swatch-hex">#441DAF</span>
+              <span class="swatch-hex">#5235C4</span>
               <span class="swatch-role">Główne CTA / Filtry</span>
             </div>
           </div>
-          <div class="color-swatch-card">
-            <div class="swatch-square" style="background:#D8A8FF;"></div>
+          <div class="color-swatch-card" data-token="secondary">
+            <div class="swatch-square" style="background:#D2BCFA;"></div>
             <div class="swatch-info">
               <span class="swatch-name">Secondary</span>
-              <span class="swatch-hex">#D8A8FF</span>
-              <span class="swatch-role">Highlight / Ikony</span>
+              <span class="swatch-hex">#D2BCFA</span>
+              <span class="swatch-role">Highlight / Akcent</span>
             </div>
           </div>
-          <div class="color-swatch-card">
-            <div class="swatch-square" style="background:#3A2C4F;"></div>
+          <div class="color-swatch-card" data-token="secondaryMuted">
+            <div class="swatch-square" style="background:#2D2745;"></div>
             <div class="swatch-info">
               <span class="swatch-name">Secondary Muted</span>
-              <span class="swatch-hex">#3A2C4F</span>
+              <span class="swatch-hex">#2D2745</span>
               <span class="swatch-role">Przycisk poboczny</span>
             </div>
           </div>
-          <div class="color-swatch-card">
-            <div class="swatch-square" style="background:#A500FF;"></div>
+          <div class="color-swatch-card" data-token="accent">
+            <div class="swatch-square" style="background:#9333EA;"></div>
             <div class="swatch-info">
               <span class="swatch-name">Accent</span>
-              <span class="swatch-hex">#A500FF</span>
+              <span class="swatch-hex">#9333EA</span>
               <span class="swatch-role">Weto / Pilne alerty</span>
             </div>
           </div>
-          <div class="color-swatch-card">
-            <div class="swatch-square" style="background:#FFFFFF;"></div>
+          <div class="color-swatch-card" data-token="text">
+            <div class="swatch-square" style="background:#F5F3FA;"></div>
             <div class="swatch-info">
               <span class="swatch-name">Text Primary</span>
-              <span class="swatch-hex">#FFFFFF</span>
+              <span class="swatch-hex">#F5F3FA</span>
               <span class="swatch-role">Nagłówki i treść</span>
             </div>
           </div>
-          <div class="color-swatch-card">
-            <div class="swatch-square" style="background:#22C55E;"></div>
+          <div class="color-swatch-card" data-token="success">
+            <div class="swatch-square" style="background:#34D399;"></div>
             <div class="swatch-info">
               <span class="swatch-name">Success</span>
-              <span class="swatch-hex">#22C55E</span>
+              <span class="swatch-hex">#34D399</span>
               <span class="swatch-role">Wygrana / Online</span>
             </div>
           </div>
-          <div class="color-swatch-card">
-            <div class="swatch-square" style="background:#F43F5E;"></div>
+          <div class="color-swatch-card" data-token="danger">
+            <div class="swatch-square" style="background:#F45B69;"></div>
             <div class="swatch-info">
               <span class="swatch-name">Danger</span>
-              <span class="swatch-hex">#F43F5E</span>
+              <span class="swatch-hex">#F45B69</span>
               <span class="swatch-role">Spór / Krętacz</span>
             </div>
           </div>
         </div>
       </div>
 
+      <!-- 2. TYPOGRAFIA -->
       <div>
         <h2 class="section-heading">2. Typografia i Skala Tekstów</h2>
         <div class="type-layout">
@@ -1488,18 +1619,17 @@
       </div>
     </section>
 
-    <!-- TOOLKIT 3: TYLKO 4 TYPY PRZYCISKÓW -->
+    <!-- 3. PRZYCISKI (4 TYPY) -->
     <section>
       <h2 class="section-heading">3. Przyciski (4 typy)</h2>
       <div class="toolkit-grid">
         <article class="card">
           <div>
             <div class="card-title">Primary</div>
-            <div class="card-tag">Główne CTA • #441DAF</div>
+            <div class="card-tag">Główne CTA • #5235C4</div>
           </div>
           <div class="preview-row">
             <button class="btn btn-primary">
-              <!-- Żeton krupiera (+) -->
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <circle cx="12" cy="12" r="9"></circle>
                 <path d="M12 3v2M12 19v2M3 12h2M19 12h2M9 12h6M12 9v6"></path>
@@ -1512,11 +1642,10 @@
         <article class="card">
           <div>
             <div class="card-title">Secondary</div>
-            <div class="card-tag">Akcja poboczna • #3A2C4F</div>
+            <div class="card-tag">Akcja poboczna • #2D2745</div>
           </div>
           <div class="preview-row">
             <button class="btn btn-secondary">
-              <!-- Skaner QR -->
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"></path>
                 <rect x="8" y="8" width="3" height="3"></rect>
@@ -1532,7 +1661,7 @@
         <article class="card">
           <div>
             <div class="card-title">Highlight</div>
-            <div class="card-tag">Szybka decyzja • #D8A8FF</div>
+            <div class="card-tag">Szybka decyzja • #D2BCFA</div>
           </div>
           <div class="preview-row">
             <button class="btn btn-highlight">Wchodzę w to</button>
@@ -1546,14 +1675,13 @@
           </div>
           <div class="preview-row">
             <button class="btn btn-icon" aria-label="Ustawienia" title="Ustawienia">
-              <!-- Suwaki stołowe -->
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <line x1="4" y1="7" x2="20" y2="7"></line>
-                <circle cx="9" cy="7" r="2.2" fill="#1B1530"></circle>
+                <circle cx="9" cy="7" r="2.2" fill="#232032"></circle>
                 <line x1="4" y1="12" x2="20" y2="12"></line>
-                <circle cx="16" cy="12" r="2.2" fill="#1B1530"></circle>
+                <circle cx="16" cy="12" r="2.2" fill="#232032"></circle>
                 <line x1="4" y1="17" x2="20" y2="17"></line>
-                <circle cx="11" cy="17" r="2.2" fill="#1B1530"></circle>
+                <circle cx="11" cy="17" r="2.2" fill="#232032"></circle>
               </svg>
             </button>
             <button class="btn btn-utility">Veto</button>
@@ -1562,7 +1690,7 @@
       </div>
     </section>
 
-    <!-- TOOLKIT 4: FORMULARZE, STAWKI I ZAOKRĄGLENIA -->
+    <!-- 4. FORMULARZE, STAWKI I ZAOKRĄGLENIA -->
     <section>
       <h2 class="section-heading">4. Formularze, Stawki i Zaokrąglenia</h2>
       <div class="forms-grid">
@@ -1619,7 +1747,7 @@
       </div>
     </section>
 
-    <!-- TOOLKIT 5: POWIADOMIENIA I STATUSY -->
+    <!-- 5. STATUSY I SCHEMATY POWIADOMIEŃ -->
     <section>
       <h2 class="section-heading">5. Statusy i Schematy Powiadomień</h2>
       <div class="badges-bar">
@@ -1630,9 +1758,7 @@
         <span class="badge badge-win">+240</span>
       </div>
 
-      <!-- 4 główne schematy powiadomień (1:1 ze stylem z ekranu Powiadomień) -->
       <div class="notif-schemas-grid">
-        <!-- Schemat 1: Okno Weta (#A500FF) -->
         <div class="schema-card">
           <div class="schema-label">
             <span>1. Okno Weta</span>
@@ -1661,7 +1787,6 @@
           </article>
         </div>
 
-        <!-- Schemat 2: Spór / Alarm (#F43F5E) -->
         <div class="schema-card">
           <div class="schema-label">
             <span>2. Spór / Alert</span>
@@ -1688,7 +1813,6 @@
           </article>
         </div>
 
-        <!-- Schemat 3: Akcja (Bukmacher / Zakład / Zaproszenie) -->
         <div class="schema-card">
           <div class="schema-label">
             <span>3. Akcja użytkownika</span>
@@ -1718,7 +1842,6 @@
           </article>
         </div>
 
-        <!-- Schemat 4: Wynik / Ciche Info (bez przycisków) -->
         <div class="schema-card">
           <div class="schema-label">
             <span>4. Wynik / Ciche info</span>
@@ -1746,11 +1869,10 @@
       </div>
     </section>
 
-    <!-- TOOLKIT 6: AUTORSKIE IKONY ZAKŁADÓW I GIER -->
+    <!-- 6. ZESTAW IKON -->
     <section>
       <h2 class="section-heading">6. Zestaw Ikon (Styl stołowy / zakłady)</h2>
       <div class="icon-grid">
-        <!-- 1. Żeton Krupiera -->
         <div class="icon-tile">
           <div class="icon-preview">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
@@ -1763,7 +1885,6 @@
           <span class="icon-use">Hostuj grę</span>
         </div>
 
-        <!-- 2. Rzut Kośćmi -->
         <div class="icon-tile">
           <div class="icon-preview">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1778,7 +1899,6 @@
           <span class="icon-use">Aktywne gry</span>
         </div>
 
-        <!-- 3. Stos Żetonów -->
         <div class="icon-tile">
           <div class="icon-preview">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1792,7 +1912,6 @@
           <span class="icon-use">Portfel / Pula</span>
         </div>
 
-        <!-- 4. Dzwonek stołowy / barowy -->
         <div class="icon-tile">
           <div class="icon-preview">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1806,12 +1925,11 @@
           <span class="icon-use">Powiadomienia</span>
         </div>
 
-        <!-- 5. Dwie karty 1v1 -->
         <div class="icon-tile">
           <div class="icon-preview">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <rect x="4" y="5" width="10" height="14" rx="2" transform="rotate(-8 9 12)"></rect>
-              <rect x="10" y="5" width="10" height="14" rx="2" fill="#1B1530" transform="rotate(8 15 12)"></rect>
+              <rect x="10" y="5" width="10" height="14" rx="2" fill="#232032" transform="rotate(8 15 12)"></rect>
               <path d="M15 9.5l2 2.5-2 2.5-2-2.5z" fill="currentColor"></path>
             </svg>
           </div>
@@ -1819,7 +1937,6 @@
           <span class="icon-use">Tryb 1 vs 1</span>
         </div>
 
-        <!-- 6. Odwrócona karta (Hidden Bet) -->
         <div class="icon-tile">
           <div class="icon-preview">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1832,7 +1949,6 @@
           <span class="icon-use">Hidden Bet</span>
         </div>
 
-        <!-- 7. Karta sędziowska (Veto) -->
         <div class="icon-tile">
           <div class="icon-preview">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1844,7 +1960,6 @@
           <span class="icon-use">Sprzeciw</span>
         </div>
 
-        <!-- 8. Czapka Jokera (Krętacz) -->
         <div class="icon-tile">
           <div class="icon-preview">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1858,7 +1973,6 @@
           <span class="icon-use">Odznaka Krętacz</span>
         </div>
 
-        <!-- 9. Wykres kursów (Historia / ROI) -->
         <div class="icon-tile">
           <div class="icon-preview">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1875,7 +1989,6 @@
           <span class="icon-use">Historia / ROI</span>
         </div>
 
-        <!-- 10. Stolik graczy (Znajomi) -->
         <div class="icon-tile">
           <div class="icon-preview">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1890,7 +2003,6 @@
           <span class="icon-use">Znajomi / Grupy</span>
         </div>
 
-        <!-- 11. Skaner QR -->
         <div class="icon-tile">
           <div class="icon-preview">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
@@ -1905,16 +2017,15 @@
           <span class="icon-use">Dołącz kodem</span>
         </div>
 
-        <!-- 12. Suwaki stołowe (Ustawienia) -->
         <div class="icon-tile">
           <div class="icon-preview">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
               <line x1="4" y1="7" x2="20" y2="7"></line>
-              <circle cx="9" cy="7" r="2.2" fill="#1B1530"></circle>
+              <circle cx="9" cy="7" r="2.2" fill="#232032"></circle>
               <line x1="4" y1="12" x2="20" y2="12"></line>
-              <circle cx="16" cy="12" r="2.2" fill="#1B1530"></circle>
+              <circle cx="16" cy="12" r="2.2" fill="#232032"></circle>
               <line x1="4" y1="17" x2="20" y2="17"></line>
-              <circle cx="11" cy="17" r="2.2" fill="#1B1530"></circle>
+              <circle cx="11" cy="17" r="2.2" fill="#232032"></circle>
             </svg>
           </div>
           <span class="icon-name">Suwaki</span>
@@ -1923,7 +2034,7 @@
       </div>
     </section>
 
-    <!-- MAKIETY TELEFONU: EKRAN GŁÓWNY + AKTYWNE GRY + OKNO POKOJU + POWIADOMIENIA -->
+    <!-- 7. PODGLĄD MOBILNY – 4 EKRANY (390px) -->
     <section class="mockup-section">
       <h2 class="section-heading">7. Podgląd Mobilny – 4 Ekrany (390px)</h2>
 
@@ -1937,7 +2048,6 @@
               <span>5G • 84%</span>
             </div>
 
-            <!-- Top Bar: Kliknięcie w postać -> Profil, po prawej Żetony + Ustawienia -->
             <div class="top-bar">
               <button class="mini-profile" title="Kliknij, aby otworzyć Profil">
                 <div class="avatar-wrap">
@@ -1960,17 +2070,16 @@
                 <button class="btn btn-icon" aria-label="Ustawienia" title="Ustawienia">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                     <line x1="4" y1="7" x2="20" y2="7"></line>
-                    <circle cx="9" cy="7" r="2.2" fill="#1B1530"></circle>
+                    <circle cx="9" cy="7" r="2.2" fill="#232032"></circle>
                     <line x1="4" y1="12" x2="20" y2="12"></line>
-                    <circle cx="16" cy="12" r="2.2" fill="#1B1530"></circle>
+                    <circle cx="16" cy="12" r="2.2" fill="#232032"></circle>
                     <line x1="4" y1="17" x2="20" y2="17"></line>
-                    <circle cx="11" cy="17" r="2.2" fill="#1B1530"></circle>
+                    <circle cx="11" cy="17" r="2.2" fill="#232032"></circle>
                   </svg>
                 </button>
               </div>
             </div>
 
-            <!-- Główne CTA: HOSTUJ GRĘ -->
             <button class="btn btn-primary btn-host">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <circle cx="12" cy="12" r="9"></circle>
@@ -1979,7 +2088,6 @@
               HOSTUJ GRĘ
             </button>
 
-            <!-- Ostatnia aktywność – szybki powrót do pokoju -->
             <div class="live-widget">
               <div class="live-row">
                 <span class="badge badge-lavender">OSTATNIA AKTYWNOŚĆ</span>
@@ -2015,7 +2123,6 @@
               </div>
             </div>
 
-            <!-- 4 kafelki nawigacji: Aktywne gry, Znajomi, Historia, Powiadomienia -->
             <div class="hub-grid">
               <button class="hub-tile highlight" onclick="document.getElementById('active-games-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
                 <span class="hub-badge">3</span>
@@ -2079,7 +2186,7 @@
           </div>
         </div>
 
-        <!-- TELEFON 2: AKTYWNE GRY (LISTA POKOI PRZED OTWARCIEM) -->
+        <!-- TELEFON 2: AKTYWNE GRY -->
         <div class="phone-col" id="active-games-phone">
           <div class="phone-caption">Aktywne gry (Lista pokoi)</div>
           <div class="phone-frame">
@@ -2108,7 +2215,6 @@
               </button>
             </div>
 
-            <!-- Filtry: Wszystkie / Imprezowe / Grupowe / 1 vs 1 -->
             <div class="filter-strip" id="games-filters">
               <button class="btn btn-pill is-active" data-mode="all">Wszystkie</button>
               <button class="btn btn-pill" data-mode="imprezowe">Imprezowe</button>
@@ -2116,9 +2222,7 @@
               <button class="btn btn-pill" data-mode="1v1">1 vs 1</button>
             </div>
 
-            <!-- Lista pokoi -->
             <div class="games-list" id="games-list">
-              <!-- Pokój 1: Imprezowy z aktywnym Wetem -->
               <button class="game-room-card has-alert" data-mode="imprezowe" onclick="document.getElementById('room-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
                 <div class="live-row">
                   <div class="live-info">
@@ -2147,11 +2251,10 @@
                 </div>
               </button>
 
-              <!-- Pokój 2: Grupowy -->
               <button class="game-room-card" data-mode="grupowe" onclick="document.getElementById('room-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
                 <div class="live-row">
                   <div class="live-info">
-                    <div class="live-icon" style="background: rgba(68, 29, 175, 0.35); color: #FFFFFF;">
+                    <div class="live-icon" style="background: rgba(109, 91, 208, 0.22); color: var(--text);">
                       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="6" y="8" width="12" height="8" rx="4"></rect>
                         <circle cx="12" cy="4" r="1.5"></circle>
@@ -2177,14 +2280,13 @@
                 </div>
               </button>
 
-              <!-- Pokój 3: 1 vs 1 -->
               <button class="game-room-card" data-mode="1v1" onclick="document.getElementById('room-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
                 <div class="live-row">
                   <div class="live-info">
-                    <div class="live-icon" style="background: var(--surface-elevated);">
+                    <div class="live-icon">
                       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="4" y="5" width="10" height="14" rx="2" transform="rotate(-8 9 12)"></rect>
-                        <rect x="10" y="5" width="10" height="14" rx="2" fill="#1B1530" transform="rotate(8 15 12)"></rect>
+                        <rect x="10" y="5" width="10" height="14" rx="2" fill="#232032" transform="rotate(8 15 12)"></rect>
                       </svg>
                     </div>
                     <div class="live-text">
@@ -2219,7 +2321,7 @@
           </div>
         </div>
 
-        <!-- TELEFON 3: OKNO POKOJU (PODGLĄD ROZGRYWKI) -->
+        <!-- TELEFON 3: OKNO POKOJU -->
         <div class="phone-col" id="room-phone">
           <div class="phone-caption">Okno Pokoju (Podgląd Rozgrywki)</div>
           <div class="phone-frame">
@@ -2228,7 +2330,6 @@
               <span>5G • 84%</span>
             </div>
 
-            <!-- Górna belka pokoju: Wróć + Nazwa + QR + Saldo -->
             <div class="top-bar">
               <div class="notif-header-title" style="min-width:0;">
                 <button class="btn btn-icon" style="width:36px;height:36px;border-radius:10px;" aria-label="Wróć">
@@ -2261,7 +2362,6 @@
               </div>
             </div>
 
-            <!-- Uczestnicy z punktami (mini ranking) -->
             <div class="players-strip">
               <div class="player-chip is-leader">
                 <div class="player-mini-av">KB</div>
@@ -2285,7 +2385,6 @@
               </div>
             </div>
 
-            <!-- Filtry zakładów w pokoju -->
             <div class="filter-strip" id="room-filters">
               <button class="btn btn-pill is-active" data-status="all">Wszystkie</button>
               <button class="btn btn-pill" data-status="open">Otwarte</button>
@@ -2293,9 +2392,7 @@
               <button class="btn btn-pill" data-status="settled">Historia</button>
             </div>
 
-            <!-- Lista zakładów w pokoju -->
             <div class="room-bets" id="room-bets">
-              <!-- Zakład 1: Aktywne Okno Weta -->
               <article class="room-bet-card is-veto" data-status="veto">
                 <div class="live-row">
                   <span class="badge badge-accent">WETO 00:38</span>
@@ -2318,7 +2415,6 @@
                 </div>
               </article>
 
-              <!-- Zakład 2: Otwarty + Hidden Bet -->
               <article class="room-bet-card" data-status="open">
                 <div class="live-row">
                   <span class="badge badge-primary">LIVE • 14m</span>
@@ -2340,7 +2436,6 @@
                 </div>
               </article>
 
-              <!-- Zakład 3: Rozliczony -->
               <article class="room-bet-card" data-status="settled">
                 <div class="live-row">
                   <span class="badge badge-win">WYGRANA +240</span>
@@ -2350,7 +2445,6 @@
               </article>
             </div>
 
-            <!-- Główne CTA pokoju: NOWY ZAKŁAD -->
             <button class="btn btn-primary" style="width:100%;height:50px;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="9" width="11" height="11" rx="2.5"></rect>
@@ -2365,7 +2459,7 @@
           </div>
         </div>
 
-        <!-- TELEFON 3: EKRAN POWIADOMIEŃ (8 TYPÓW) -->
+        <!-- TELEFON 4: POWIADOMIENIA (8 TYPÓW) -->
         <div class="phone-col" id="notifications-phone">
           <div class="phone-caption">Ekran Powiadomień (8 typów)</div>
           <div class="phone-frame">
@@ -2394,7 +2488,6 @@
             </div>
 
             <div class="notif-list" id="notif-list">
-              <!-- 1. Zgłoszono zakończenie zakładu / Rozwiąż (dla bukmachera) -->
               <article class="notif-item type-bookmaker" data-cat="urgent game">
                 <div class="notif-top">
                   <div class="notif-main">
@@ -2418,7 +2511,6 @@
                 </div>
               </article>
 
-              <!-- 2. Zavetuj zakład (Okno weta) -->
               <article class="notif-item type-veto-window" data-cat="urgent game">
                 <div class="notif-top">
                   <div class="notif-main">
@@ -2441,7 +2533,6 @@
                 </div>
               </article>
 
-              <!-- 3. Zavetowano zakład! (Spór) -->
               <article class="notif-item type-vetoed" data-cat="urgent game">
                 <div class="notif-top">
                   <div class="notif-main">
@@ -2462,7 +2553,6 @@
                 </div>
               </article>
 
-              <!-- 4. Dodano nowy zakład – obstaw -->
               <article class="notif-item type-new-bet" data-cat="game">
                 <div class="notif-top">
                   <div class="notif-main">
@@ -2486,7 +2576,6 @@
                 </div>
               </article>
 
-              <!-- 5. Zakończono zakład (Wygrana) -->
               <article class="notif-item type-settled" data-cat="game">
                 <div class="notif-top">
                   <div class="notif-main">
@@ -2506,7 +2595,6 @@
                 </div>
               </article>
 
-              <!-- 6. Dodano Cię do pokoju -->
               <article class="notif-item type-room" data-cat="social">
                 <div class="notif-top">
                   <div class="notif-main">
@@ -2531,7 +2619,6 @@
                 </div>
               </article>
 
-              <!-- 7. Zaproszono Cię do znajomych -->
               <article class="notif-item type-friend" data-cat="social">
                 <div class="notif-top">
                   <div class="notif-main">
@@ -2555,7 +2642,6 @@
                 </div>
               </article>
 
-              <!-- 8. Osoba dołączyła do pokoju (ciche info) -->
               <article class="notif-item type-quiet" data-cat="social">
                 <div class="notif-top">
                   <div class="notif-main">
@@ -2631,6 +2717,196 @@
       if (!chip) return;
       document.querySelectorAll('#stake-chips .stake-chip').forEach((btn) => btn.classList.remove('is-active'));
       chip.classList.add('is-active');
+    });
+
+    const themes = {
+      violet: {
+        name: 'Crisp Dark Violet',
+        mode: 'dark',
+        tokens: {
+          bg: '#0D0B16', surface: '#161322', surfaceElevated: '#201C31',
+          primary: '#5235C4', primaryHover: '#6245D6',
+          secondary: '#D2BCFA', secondaryHover: '#DFCEFC', onSecondary: '#0D0B16',
+          secondaryMuted: '#2D2745', secondaryMutedHover: '#393256',
+          accent: '#9333EA', text: '#F5F3FA', textMuted: '#A39BB8',
+          success: '#34D399', danger: '#F45B69'
+        }
+      },
+      paper: {
+        name: 'Clean Paper + Indigo',
+        mode: 'light',
+        tokens: {
+          bg: '#F8F9FC', surface: '#FFFFFF', surfaceElevated: '#F1F3F9',
+          primary: '#4F46E5', primaryHover: '#4338CA',
+          secondary: '#1E1B4B', secondaryHover: '#312E81', onSecondary: '#FFFFFF',
+          secondaryMuted: '#E8EAF6', secondaryMutedHover: '#DCE0F5',
+          accent: '#7C3AED', text: '#111827', textMuted: '#64748B',
+          success: '#10B981', danger: '#E11D48'
+        }
+      },
+      terracotta: {
+        name: 'Warm Cream + Terracotta',
+        mode: 'light',
+        tokens: {
+          bg: '#FAF6F0', surface: '#FFFFFF', surfaceElevated: '#F2EAE0',
+          primary: '#D95D24', primaryHover: '#C24E19',
+          secondary: '#2B1D14', secondaryHover: '#3F2B1E', onSecondary: '#FAF6F0',
+          secondaryMuted: '#EFE4D6', secondaryMutedHover: '#E5D5C1',
+          accent: '#B45309', text: '#1F1611', textMuted: '#78685C',
+          success: '#15803D', danger: '#DC2626'
+        }
+      },
+      cobalt: {
+        name: 'Sunlit Mint + Cobalt',
+        mode: 'light',
+        tokens: {
+          bg: '#F4F7F6', surface: '#FFFFFF', surfaceElevated: '#E8F0EE',
+          primary: '#1D4ED8', primaryHover: '#1E40AF',
+          secondary: '#0F172A', secondaryHover: '#1E293B', onSecondary: '#FFFFFF',
+          secondaryMuted: '#E2ECE9', secondaryMutedHover: '#D3E3DE',
+          accent: '#0D9488', text: '#0F172A', textMuted: '#526375',
+          success: '#059669', danger: '#E11D48'
+        }
+      },
+      espresso: {
+        name: 'Espresso + Amber',
+        mode: 'dark',
+        tokens: {
+          bg: '#120E0B', surface: '#1B1511', surfaceElevated: '#261E18',
+          primary: '#D95D1E', primaryHover: '#EA6B2A',
+          secondary: '#F5D5B0', secondaryHover: '#FBE3C7', onSecondary: '#120E0B',
+          secondaryMuted: '#33271F', secondaryMutedHover: '#423329',
+          accent: '#E58E26', text: '#F7F1EB', textMuted: '#A8978A',
+          success: '#4ADE80', danger: '#F87171'
+        }
+      },
+      forest: {
+        name: 'Midnight Forest + Gold',
+        mode: 'dark',
+        tokens: {
+          bg: '#091311', surface: '#101E1B', surfaceElevated: '#182B27',
+          primary: '#0F766E', primaryHover: '#118C82',
+          secondary: '#E9C97B', secondaryHover: '#F2D896', onSecondary: '#091311',
+          secondaryMuted: '#1E3530', secondaryMutedHover: '#28453E',
+          accent: '#D99B26', text: '#F0F7F4', textMuted: '#8CA8A0',
+          success: '#34D399', danger: '#F87171'
+        }
+      },
+      sage: {
+        name: 'Warm Sand + Sage',
+        mode: 'light',
+        tokens: {
+          bg: '#F7F4EE', surface: '#FFFFFF', surfaceElevated: '#EDE8DF',
+          primary: '#2E6F5E', primaryHover: '#245A4C',
+          secondary: '#1E2421', secondaryHover: '#2E3833', onSecondary: '#F7F4EE',
+          secondaryMuted: '#E4EFEA', secondaryMutedHover: '#D4E6DE',
+          accent: '#65A30D', text: '#1E2421', textMuted: '#65706B',
+          success: '#15803D', danger: '#DC2626'
+        }
+      },
+      berry: {
+        name: 'Blush Cream + Berry',
+        mode: 'light',
+        tokens: {
+          bg: '#FDF7F8', surface: '#FFFFFF', surfaceElevated: '#F6EBEF',
+          primary: '#BE185D', primaryHover: '#9D174D',
+          secondary: '#261420', secondaryHover: '#3B1F32', onSecondary: '#FFFFFF',
+          secondaryMuted: '#F5E1EA', secondaryMutedHover: '#ECCFDB',
+          accent: '#7E22CE', text: '#1F1219', textMuted: '#785E6C',
+          success: '#059669', danger: '#E11D48'
+        }
+      },
+      swiss: {
+        name: 'Swiss Mono + Red',
+        mode: 'light',
+        tokens: {
+          bg: '#FAFAFA', surface: '#FFFFFF', surfaceElevated: '#F0F0F2',
+          primary: '#18181B', primaryHover: '#27272A',
+          secondary: '#DC2626', secondaryHover: '#B91C1C', onSecondary: '#FFFFFF',
+          secondaryMuted: '#E4E4E7', secondaryMutedHover: '#D4D4D8',
+          accent: '#DC2626', text: '#09090B', textMuted: '#71717A',
+          success: '#16A34A', danger: '#DC2626'
+        }
+      },
+      navy: {
+        name: 'Slate Navy + Gold',
+        mode: 'dark',
+        tokens: {
+          bg: '#0B1220', surface: '#121C30', surfaceElevated: '#1A2742',
+          primary: '#2563EB', primaryHover: '#3B82F6',
+          secondary: '#FDE68A', secondaryHover: '#FEF3C7', onSecondary: '#0B1220',
+          secondaryMuted: '#1E2D4A', secondaryMutedHover: '#283B61',
+          accent: '#EAB308', text: '#F1F5F9', textMuted: '#94A3B8',
+          success: '#34D399', danger: '#F87171'
+        }
+      },
+      coral: {
+        name: 'Charcoal + Coral',
+        mode: 'dark',
+        tokens: {
+          bg: '#121215', surface: '#1B1B20', surfaceElevated: '#25252C',
+          primary: '#E11D48', primaryHover: '#F43F5E',
+          secondary: '#FECDD3', secondaryHover: '#FFE4E6', onSecondary: '#121215',
+          secondaryMuted: '#2C2428', secondaryMutedHover: '#3A2E34',
+          accent: '#FB7185', text: '#F4F4F5', textMuted: '#A1A1AA',
+          success: '#34D399', danger: '#FB7185'
+        }
+      },
+      lime: {
+        name: 'Obsidian + Electric Lime',
+        mode: 'dark',
+        tokens: {
+          bg: '#101211', surface: '#171B19', surfaceElevated: '#212724',
+          primary: '#4D7C0F', primaryHover: '#65A30D',
+          secondary: '#BEF264', secondaryHover: '#D9F99D', onSecondary: '#101211',
+          secondaryMuted: '#232B24', secondaryMutedHover: '#2E3930',
+          accent: '#16A34A', text: '#F3F6F4', textMuted: '#98A69E',
+          success: '#4ADE80', danger: '#F87171'
+        }
+      }
+    };
+
+    function applyTheme(key) {
+      const theme = themes[key];
+      if (!theme) return;
+      const root = document.documentElement;
+      const t = theme.tokens;
+
+      document.body.dataset.mode = theme.mode;
+      root.style.setProperty('--bg', t.bg);
+      root.style.setProperty('--surface', t.surface);
+      root.style.setProperty('--surface-elevated', t.surfaceElevated);
+      root.style.setProperty('--primary', t.primary);
+      root.style.setProperty('--primary-hover', t.primaryHover);
+      root.style.setProperty('--secondary', t.secondary);
+      root.style.setProperty('--secondary-hover', t.secondaryHover);
+      root.style.setProperty('--on-secondary', t.onSecondary);
+      root.style.setProperty('--secondary-muted', t.secondaryMuted);
+      root.style.setProperty('--secondary-muted-hover', t.secondaryMutedHover);
+      root.style.setProperty('--accent', t.accent);
+      root.style.setProperty('--text', t.text);
+      root.style.setProperty('--text-muted', t.textMuted);
+      root.style.setProperty('--success', t.success);
+      root.style.setProperty('--danger', t.danger);
+
+      document.getElementById('active-theme-title').textContent = theme.name;
+      document.getElementById('palette-heading').textContent = `1. Paleta Kolorów (${theme.name})`;
+
+      document.querySelectorAll('#color-grid .color-swatch-card').forEach((card) => {
+        const token = card.dataset.token;
+        const hex = t[token];
+        if (!hex) return;
+        card.querySelector('.swatch-square').style.background = hex;
+        card.querySelector('.swatch-hex').textContent = hex;
+      });
+    }
+
+    document.getElementById('palette-switcher').addEventListener('click', (event) => {
+      const btn = event.target.closest('.palette-btn');
+      if (!btn) return;
+      document.querySelectorAll('#palette-switcher .palette-btn').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      applyTheme(btn.dataset.theme);
     });
   </script>
 </body>
