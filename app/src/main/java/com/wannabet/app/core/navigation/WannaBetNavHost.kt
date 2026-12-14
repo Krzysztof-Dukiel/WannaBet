@@ -7,12 +7,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Button
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -33,7 +31,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-
+import home.HomeScreen
 private data class BottomNavItem(
     val label: String,
     val route: String,
@@ -81,15 +79,6 @@ fun WannaBetNavHost() {
                     }
                 }
             }
-        },
-        floatingActionButton = {
-            if (currentDestination?.route == WannaBetRoute.Games.route) {
-                FloatingActionButton(
-                    onClick = { navController.navigate(WannaBetRoute.CreateRoom.route) }
-                ) {
-                    Icon(Icons.Default.Add, contentDescription = "Nowa gra")
-                }
-            }
         }
     ) { innerPadding ->
         NavHost(
@@ -97,17 +86,20 @@ fun WannaBetNavHost() {
             startDestination = WannaBetRoute.Games.route,
             modifier = Modifier.padding(innerPadding)
         ) {
-            // lobby
+            // lobby -> Ekran Główny z Twoim Design Systemem i komponentami
             composable(WannaBetRoute.Games.route) {
-                PlaceholderScreen(
-                    title = "Twoje Gry",
-                    subtitle = "Lista aktywnych pokojów imprezowych",
-                    primaryButtonText = "Dołącz kodem QR",
-                    onPrimaryClick = { navController.navigate(WannaBetRoute.JoinRoom.route) },
-                    secondaryButtonText = "Otwórz przykładowy pokój",
-                    onSecondaryClick = {
+                HomeScreen(
+                    onHostGameClick = { navController.navigate(WannaBetRoute.CreateRoom.route) },
+                    onOpenRoomClick = { roomId ->
+                        navController.navigate(WannaBetRoute.BetFeed.createRoute(roomId))
+                    },
+                    onActiveGamesClick = {
                         navController.navigate(WannaBetRoute.BetFeed.createRoute("ROOM-123"))
-                    }
+                    },
+                    onFriendsClick = { navController.navigate(WannaBetRoute.Friends.route) },
+                    onHistoryClick = { navController.navigate(WannaBetRoute.History.route) },
+                    onJoinCodeClick = { navController.navigate(WannaBetRoute.JoinRoom.route) },
+                    onSettingsClick = { navController.navigate(WannaBetRoute.Profile.route) }
                 )
             }
 
@@ -135,7 +127,7 @@ fun WannaBetNavHost() {
                 )
             }
 
-            // tworzeni pokoju
+            // tworzenie pokoju
             composable(WannaBetRoute.CreateRoom.route) {
                 PlaceholderScreen(
                     title = "Stwórz Nowy Pokój",
