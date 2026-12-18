@@ -209,6 +209,51 @@
       text-transform: uppercase;
       color: var(--secondary);
       margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Statusy postępu w kodzie Android (✓ gotowe / ✕ brak w kodzie) */
+    .impl-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-transform: none;
+      padding: 3px 8px;
+      border-radius: 9999px;
+    }
+
+    .impl-done {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.40);
+      color: #059669;
+    }
+
+    body:not([data-mode="light"]) .impl-done {
+      color: #6EE7B7;
+    }
+
+    .impl-todo {
+      background: rgba(225, 29, 72, 0.12);
+      border: 1px solid rgba(225, 29, 72, 0.38);
+      color: #DC2626;
+    }
+
+    body:not([data-mode="light"]) .impl-todo {
+      color: #FDA4AF;
+    }
+
+    .card-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
     }
 
     /* 1. PALETA KOLORÓW (kwadraty) + TYPOGRAFIA */
@@ -793,17 +838,44 @@
     }
 
     .phone-frame {
+      position: relative;
       width: 390px;
       max-width: 100%;
-      min-height: 760px;
+      height: 760px;
+      overflow: hidden;
       background: var(--bg);
       border: 1.5px solid var(--border-hover);
       border-radius: 36px;
-      padding: 14px 18px 18px;
+      padding: 14px 18px 14px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
       box-shadow: var(--phone-shadow);
+    }
+
+    .phone-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 2px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-hover) transparent;
+    }
+
+    .phone-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .phone-scroll::-webkit-scrollbar-thumb {
+      background: var(--border-hover);
+      border-radius: 9999px;
+    }
+
+    .phone-scroll.has-fab {
+      padding-bottom: 68px;
     }
 
     .status-bar {
@@ -1060,7 +1132,286 @@
       height: 4px;
       border-radius: 9999px;
       background: var(--indicator-bg);
-      margin: auto auto 0;
+      margin: 4px auto 0;
+    }
+
+    /* Wspólny dolny pasek nawigacji – 4 główne ekrany (Start, Gry, Znajomi, Historia) */
+    .bottom-nav {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 5px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .bottom-nav-item {
+      appearance: none;
+      position: relative;
+      border: none;
+      background: transparent;
+      border-radius: 11px;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .bottom-nav-item:hover {
+      background: var(--surface-elevated);
+      color: var(--text);
+    }
+
+    .bottom-nav-item.is-active {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+    }
+
+    body:not([data-mode="light"]) .bottom-nav-item.is-active {
+      background: color-mix(in srgb, var(--primary) 30%, transparent);
+      color: #FFFFFF;
+    }
+
+    .bottom-nav-badge {
+      position: absolute;
+      top: 3px;
+      right: 14px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 4px;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Pływający przycisk FAB – bezpiecznie ponad dolnym navbarem */
+    .fab-add {
+      position: absolute;
+      right: 18px;
+      bottom: 108px;
+      height: 50px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.24);
+      transition: transform 0.15s ease, background-color 0.18s ease;
+      z-index: 4;
+    }
+
+    .fab-add:hover {
+      transform: translateY(-2px);
+      background: var(--primary-hover);
+    }
+
+    .fab-add.fab-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    .fab-add.fab-secondary:hover {
+      background: var(--secondary-hover);
+    }
+
+    /* Mini licznik nowych elementów na zakładkach w pokoju */
+    .tab-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: color-mix(in srgb, var(--primary) 18%, transparent);
+      color: var(--primary);
+    }
+
+    .btn-pill.is-active .tab-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+
+    .tab-count.is-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Kompaktowe karty pilnej uwagi na Stronie Głównej */
+    .urgent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .urgent-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--primary);
+      border-radius: 15px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .urgent-card.is-veto {
+      border-left-color: var(--accent);
+    }
+
+    .urgent-card.is-info {
+      border-left-color: var(--border-hover);
+    }
+
+    .urgent-room {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Ekrany: Ustawienia pokoju, Nowy zakład, Hostuj grę */
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .param-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .param-box {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .param-box span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .param-box strong {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .mode-select-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mode-option {
+      appearance: none;
+      background: var(--surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .mode-option.is-active {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+      color: var(--primary);
+    }
+
+    .member-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .member-chip {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9999px;
+      padding: 6px 11px;
+      font-family: 'Ubuntu', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .member-chip.is-selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .room-bets-padded {
+      padding-bottom: 58px;
+    }
+
+    /* Ikona powiadomień w górnej belce z licznikiem */
+    .btn-icon.has-badge {
+      position: relative;
+    }
+
+    .top-notif-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 9999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--bg);
     }
 
     /* Lista powiadomień */
@@ -1423,13 +1774,13 @@
       <h1>WannaBet – <span class="accent-word" id="active-theme-title">Crisp Dark Violet</span></h1>
       <p id="active-theme-subtitle">Przełączaj 12 gotowych wersji kolorystycznych na żywo (6 jasnych + 6 ciemnych)</p>
       <div class="palette-switcher" id="palette-switcher">
-        <button class="palette-btn is-active" data-theme="violet">
+        <button class="palette-btn" data-theme="violet">
           <span class="palette-dots"><i style="background:#0D0B16"></i><i style="background:#5235C4"></i><i style="background:#9333EA"></i></span>
           1. Crisp Violet
         </button>
-        <button class="palette-btn" data-theme="paper">
+        <button class="palette-btn is-active" data-theme="paper">
           <span class="palette-dots"><i style="background:#F8F9FC"></i><i style="background:#4F46E5"></i><i style="background:#7C3AED"></i></span>
-          2. Clean Paper
+          2. Clean Paper ★
         </button>
         <button class="palette-btn" data-theme="terracotta">
           <span class="palette-dots"><i style="background:#FAF6F0"></i><i style="background:#D95D24"></i><i style="background:#B45309"></i></span>
@@ -1477,7 +1828,7 @@
     <!-- 1. PALETA KOLORÓW -->
     <section class="foundations-wrap">
       <div>
-        <h2 class="section-heading" id="palette-heading">1. Paleta Kolorów (Crisp Dark Violet)</h2>
+        <h2 class="section-heading" id="palette-heading">1. Paleta Kolorów (Crisp Dark Violet) <span class="impl-tag impl-done">✓ Gotowe (Color.kt + Theme.kt)</span></h2>
         <div class="color-grid" id="color-grid">
           <div class="color-swatch-card" data-token="bg">
             <div class="swatch-square" style="background:#0D0B16;"></div>
@@ -1564,7 +1915,7 @@
 
       <!-- 2. TYPOGRAFIA -->
       <div>
-        <h2 class="section-heading">2. Typografia i Skala Tekstów</h2>
+        <h2 class="section-heading">2. Typografia i Skala Tekstów <span class="impl-tag impl-done">✓ Skala w Type.kt</span> <span class="impl-tag impl-todo">✕ Brak fontów Space Grotesk / Ubuntu</span></h2>
         <div class="type-layout">
           <div class="font-card">
             <div class="font-card-head">
@@ -1621,12 +1972,15 @@
 
     <!-- 3. PRZYCISKI (4 TYPY) -->
     <section>
-      <h2 class="section-heading">3. Przyciski (4 typy)</h2>
+      <h2 class="section-heading">3. Przyciski (4 typy) <span class="impl-tag impl-done">✓ 3/4 w WannaBetComponents.kt</span> <span class="impl-tag impl-todo">✕ Brak Utility/Icon</span></h2>
       <div class="toolkit-grid">
         <article class="card">
-          <div>
-            <div class="card-title">Primary</div>
-            <div class="card-tag">Główne CTA • #5235C4</div>
+          <div class="card-head-row">
+            <div>
+              <div class="card-title">Primary</div>
+              <div class="card-tag">Główne CTA • #5235C4</div>
+            </div>
+            <span class="impl-tag impl-done">✓ Gotowe</span>
           </div>
           <div class="preview-row">
             <button class="btn btn-primary">
@@ -1640,9 +1994,12 @@
         </article>
 
         <article class="card">
-          <div>
-            <div class="card-title">Secondary</div>
-            <div class="card-tag">Akcja poboczna • #2D2745</div>
+          <div class="card-head-row">
+            <div>
+              <div class="card-title">Secondary</div>
+              <div class="card-tag">Akcja poboczna • #2D2745</div>
+            </div>
+            <span class="impl-tag impl-done">✓ Gotowe</span>
           </div>
           <div class="preview-row">
             <button class="btn btn-secondary">
@@ -1659,9 +2016,12 @@
         </article>
 
         <article class="card">
-          <div>
-            <div class="card-title">Highlight</div>
-            <div class="card-tag">Szybka decyzja • #D2BCFA</div>
+          <div class="card-head-row">
+            <div>
+              <div class="card-title">Highlight</div>
+              <div class="card-tag">Szybka decyzja • #D2BCFA</div>
+            </div>
+            <span class="impl-tag impl-done">✓ Gotowe</span>
           </div>
           <div class="preview-row">
             <button class="btn btn-highlight">Wchodzę w to</button>
@@ -1669,9 +2029,12 @@
         </article>
 
         <article class="card">
-          <div>
-            <div class="card-title">Settings &amp; Utility</div>
-            <div class="card-tag">Ikony akcji i techniczne</div>
+          <div class="card-head-row">
+            <div>
+              <div class="card-title">Settings &amp; Utility</div>
+              <div class="card-tag">Ikony akcji i techniczne</div>
+            </div>
+            <span class="impl-tag impl-todo">✕ Brak</span>
           </div>
           <div class="preview-row">
             <button class="btn btn-icon" aria-label="Ustawienia" title="Ustawienia">
@@ -1692,10 +2055,13 @@
 
     <!-- 4. FORMULARZE, STAWKI I ZAOKRĄGLENIA -->
     <section>
-      <h2 class="section-heading">4. Formularze, Stawki i Zaokrąglenia</h2>
+      <h2 class="section-heading">4. Formularze, Stawki i Zaokrąglenia <span class="impl-tag impl-done">✓ 3/4 Gotowe</span> <span class="impl-tag impl-todo">✕ Brak Quick Stakes</span></h2>
       <div class="forms-grid">
         <article class="card">
-          <div class="card-title">Pole tekstowe (Input)</div>
+          <div class="card-head-row">
+            <div class="card-title">Pole tekstowe (Input)</div>
+            <span class="impl-tag impl-done">✓ Gotowe</span>
+          </div>
           <div class="wb-input-wrap">
             <label class="wb-label" for="demo-input">Pytanie zakładu / Kod pokoju</label>
             <input id="demo-input" class="wb-input" type="text" placeholder="np. Czy Bartek zbije szklankę?" />
@@ -1703,7 +2069,10 @@
         </article>
 
         <article class="card">
-          <div class="card-title">Przełącznik (Hidden Bet)</div>
+          <div class="card-head-row">
+            <div class="card-title">Przełącznik (Hidden Bet)</div>
+            <span class="impl-tag impl-done">✓ Gotowe</span>
+          </div>
           <div class="wb-toggle-row is-on" id="hidden-bet-toggle" role="switch" aria-checked="true" tabindex="0">
             <div class="swatch-info">
               <span class="swatch-name">Ukryj przed celem</span>
@@ -1714,7 +2083,10 @@
         </article>
 
         <article class="card">
-          <div class="card-title">Szybkie stawki (Quick Stakes)</div>
+          <div class="card-head-row">
+            <div class="card-title">Szybkie stawki (Quick Stakes)</div>
+            <span class="impl-tag impl-todo">✕ Brak</span>
+          </div>
           <div class="stake-chips" id="stake-chips">
             <button class="stake-chip">50</button>
             <button class="stake-chip is-active">100</button>
@@ -1724,7 +2096,10 @@
         </article>
 
         <article class="card">
-          <div class="card-title">Zaokrąglenia (Border Radius)</div>
+          <div class="card-head-row">
+            <div class="card-title">Zaokrąglenia (Border Radius)</div>
+            <span class="impl-tag impl-done">✓ Gotowe</span>
+          </div>
           <div class="radius-row">
             <div class="radius-sample">
               <div class="radius-box" style="border-radius:8px;"></div>
@@ -1749,7 +2124,7 @@
 
     <!-- 5. STATUSY I SCHEMATY POWIADOMIEŃ -->
     <section>
-      <h2 class="section-heading">5. Statusy i Schematy Powiadomień</h2>
+      <h2 class="section-heading">5. Statusy i Schematy Powiadomień <span class="impl-tag impl-done">✓ Badge gotowy</span> <span class="impl-tag impl-todo">✕ Brak kart powiadomień</span></h2>
       <div class="badges-bar">
         <span class="badge badge-accent"><span class="badge-dot"></span> WETO 00:38</span>
         <span class="badge badge-primary">LIVE • 12m</span>
@@ -1871,7 +2246,7 @@
 
     <!-- 6. ZESTAW IKON -->
     <section>
-      <h2 class="section-heading">6. Zestaw Ikon (Styl stołowy / zakłady)</h2>
+      <h2 class="section-heading">6. Zestaw Ikon (Styl stołowy / zakłady) <span class="impl-tag impl-todo">✕ Brak wektorów (są Icons.Default)</span></h2>
       <div class="icon-grid">
         <div class="icon-tile">
           <div class="icon-preview">
@@ -2034,18 +2409,18 @@
       </div>
     </section>
 
-    <!-- 7. PODGLĄD MOBILNY – 4 EKRANY (390px) -->
+    <!-- 7. PODGLĄD MOBILNY – 7 EKRANÓW (390px) -->
     <section class="mockup-section">
-      <h2 class="section-heading">7. Podgląd Mobilny – 4 Ekrany (390px)</h2>
+      <h2 class="section-heading">7. Podgląd Mobilny – 7 Ekranów (390px) <span class="impl-tag impl-done">✓ Szkielet NavHost</span> <span class="impl-tag impl-todo">✕ Brak właściwych UI</span></h2>
 
       <div class="phones-row">
         <!-- TELEFON 1: EKRAN GŁÓWNY -->
-        <div class="phone-col">
-          <div class="phone-caption">Ekran Główny</div>
+        <div class="phone-col" id="home-phone">
+          <div class="phone-caption">1. Ekran Główny <span class="impl-tag impl-done">✓ HomeScreen.kt</span> <span class="impl-tag impl-todo">✕ Stary układ 2×2</span></div>
           <div class="phone-frame">
             <div class="status-bar">
               <span>21:37</span>
-              <span>5G • 84%</span>
+              <span>5G • 67%</span>
             </div>
 
             <div class="top-bar">
@@ -2058,29 +2433,30 @@
               </button>
 
               <div class="top-actions">
-                <div class="coin-pill" title="Twoje żetony">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <ellipse cx="12" cy="7" rx="7" ry="3"></ellipse>
-                    <path d="M5 7v4c0 1.66 3.13 3 7 3s7-1.34 7-3V7"></path>
-                    <path d="M5 11v4c0 1.66 3.13 3 7 3s7-1.34 7-3v-4"></path>
+                <button class="btn btn-icon has-badge" aria-label="Powiadomienia" title="Powiadomienia" onclick="document.getElementById('notifications-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5V3M9.5 3h5"></path>
+                    <path d="M4 17a8 8 0 0 1 16 0"></path>
+                    <path d="M2.5 17h19"></path>
+                    <path d="M4 20h16"></path>
                   </svg>
-                  <span>1 450</span>
-                </div>
+                  <span class="top-notif-count">8</span>
+                </button>
 
                 <button class="btn btn-icon" aria-label="Ustawienia" title="Ustawienia">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                     <line x1="4" y1="7" x2="20" y2="7"></line>
-                    <circle cx="9" cy="7" r="2.2" fill="#232032"></circle>
+                    <circle cx="9" cy="7" r="2.2" fill="var(--surface-elevated)"></circle>
                     <line x1="4" y1="12" x2="20" y2="12"></line>
-                    <circle cx="16" cy="12" r="2.2" fill="#232032"></circle>
+                    <circle cx="16" cy="12" r="2.2" fill="var(--surface-elevated)"></circle>
                     <line x1="4" y1="17" x2="20" y2="17"></line>
-                    <circle cx="11" cy="17" r="2.2" fill="#232032"></circle>
+                    <circle cx="11" cy="17" r="2.2" fill="var(--surface-elevated)"></circle>
                   </svg>
                 </button>
               </div>
             </div>
 
-            <button class="btn btn-primary btn-host">
+            <button class="btn btn-primary btn-host" onclick="document.getElementById('create-room-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <circle cx="12" cy="12" r="9"></circle>
                 <path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M9 12h6M12 9v6"></path>
@@ -2088,99 +2464,112 @@
               HOSTUJ GRĘ
             </button>
 
-            <div class="live-widget">
-              <div class="live-row">
-                <span class="badge badge-lavender">OSTATNIA AKTYWNOŚĆ</span>
-                <span class="badge badge-primary">IMPREZA • LIVE</span>
-              </div>
-
-              <div class="live-row">
-                <div class="live-info">
-                  <div class="live-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="6" y="8" width="12" height="8" rx="4"></rect>
-                      <circle cx="12" cy="4" r="1.5"></circle>
-                      <circle cx="12" cy="20" r="1.5"></circle>
-                      <circle cx="3" cy="12" r="1.5"></circle>
-                      <circle cx="21" cy="12" r="1.5"></circle>
-                    </svg>
+            <!-- Pilne wydarzenia wymagające najszybszej uwagi (przewijane wewnątrz telefonu) -->
+            <div class="phone-scroll has-fab">
+              <div class="urgent-list">
+                <!-- Pilne 1: Nowy zakład z odliczaniem czasu -->
+                <article class="urgent-card">
+                  <div class="live-row">
+                    <span class="urgent-room">● Domówka u Kuby</span>
+                    <span class="badge badge-primary">ZOSTAŁO 14:20</span>
                   </div>
                   <div class="live-text">
-                    <span class="live-title">Domówka u Kuby</span>
-                    <span class="live-sub">6 graczy • 2 aktywne zakłady • 1 250 pkt</span>
+                    <span class="live-title">Utworzono zakład – obstaw!</span>
+                    <span class="live-sub">„Czy Bartek zbije dzisiaj szklankę?”</span>
                   </div>
-                </div>
-              </div>
+                  <div class="live-actions">
+                    <button class="btn btn-highlight" style="height:34px;font-size:12.5px;" onclick="document.getElementById('room-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                      Wejdź i obstaw →
+                    </button>
+                  </div>
+                </article>
 
-              <div class="live-actions">
-                <button class="btn btn-highlight" onclick="document.getElementById('room-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
-                  Przejdź do pokoju
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14"></path>
-                    <path d="M13 6l6 6-6 6"></path>
-                  </svg>
-                </button>
+                <!-- Pilne 2: Okno Weta -->
+                <article class="urgent-card is-veto">
+                  <div class="live-row">
+                    <span class="urgent-room">● Domówka u Kuby</span>
+                    <span class="badge badge-accent">WETO 00:38</span>
+                  </div>
+                  <div class="live-text">
+                    <span class="live-title">Rozstrzygnięto zakład</span>
+                    <span class="live-sub">Kuba wskazał: TAK • „Marek zaśpiewa karaoke?”</span>
+                  </div>
+                  <div class="live-actions">
+                    <button class="btn btn-secondary" style="flex:1;height:34px;border-radius:9px;font-size:12.5px;" onclick="document.getElementById('room-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                      Sprawdź / Veto →
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Informacyjne 3: Nowy zakład w innym pokoju -->
+                <article class="urgent-card is-info">
+                  <div class="live-row">
+                    <span class="urgent-room">● Grupa Ziomki</span>
+                    <span class="badge badge-lavender">NOWY • 12m</span>
+                  </div>
+                  <div class="live-row">
+                    <div class="live-text">
+                      <span class="live-title">Stworzono nowy zakład</span>
+                      <span class="live-sub">„Kto spóźni się na kręgle?”</span>
+                    </div>
+                    <button class="btn btn-utility" style="height:30px;padding:0 10px;border-radius:8px;font-size:11.5px;" onclick="document.getElementById('room-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                      Otwórz
+                    </button>
+                  </div>
+                </article>
               </div>
             </div>
 
-            <div class="hub-grid">
-              <button class="hub-tile highlight" onclick="document.getElementById('active-games-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
-                <span class="hub-badge">3</span>
-                <span class="hub-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="9" width="11" height="11" rx="2.5"></rect>
-                    <circle cx="6.8" cy="12.8" r="0.9" fill="currentColor"></circle>
-                    <circle cx="10.2" cy="16.2" r="0.9" fill="currentColor"></circle>
-                    <path d="M11 9V6.5A2.5 2.5 0 0 1 13.5 4h5A2.5 2.5 0 0 1 21 6.5v5a2.5 2.5 0 0 1-2.5 2.5H14"></path>
-                    <circle cx="16.5" cy="8.5" r="0.9" fill="currentColor"></circle>
-                  </svg>
-                </span>
-                <span class="hub-tile-title">Aktywne gry</span>
-              </button>
+            <!-- Pływający przycisk QR DOŁĄCZ (tylko na Ekranie Głównym, nad navbarem) -->
+            <button class="fab-add fab-secondary" aria-label="Dołącz kodem QR" title="Dołącz do pokoju kodem QR">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"></path>
+                <rect x="8" y="8" width="3" height="3"></rect>
+                <rect x="13" y="8" width="3" height="3"></rect>
+                <rect x="8" y="13" width="3" height="3"></rect>
+              </svg>
+              <span>DOŁĄCZ</span>
+            </button>
 
-              <button class="hub-tile">
-                <span class="hub-badge add-shortcut">+</span>
-                <span class="hub-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="6" y="8" width="12" height="8" rx="4"></rect>
-                    <circle cx="12" cy="4" r="1.6"></circle>
-                    <circle cx="12" cy="20" r="1.6"></circle>
-                    <circle cx="3" cy="12" r="1.6"></circle>
-                    <circle cx="21" cy="12" r="1.6"></circle>
-                  </svg>
-                </span>
-                <span class="hub-tile-title">Znajomi</span>
+            <!-- Wspólny dolny pasek nawigacji (5 zakładek – aktywny: Start) -->
+            <nav class="bottom-nav" aria-label="Nawigacja główna">
+              <button class="bottom-nav-item is-active" onclick="document.getElementById('home-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10.5L12 3l9 7.5"></path>
+                  <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+                </svg>
+                <span>Start</span>
               </button>
-
-              <button class="hub-tile">
-                <span class="hub-badge">68%</span>
-                <span class="hub-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 19h16"></path>
-                    <rect x="6" y="11" width="3" height="5" rx="0.8"></rect>
-                    <path d="M7.5 8v3M7.5 16v2"></path>
-                    <rect x="11" y="7" width="3" height="7" rx="0.8"></rect>
-                    <path d="M12.5 4v3M12.5 14v3"></path>
-                    <rect x="16" y="9" width="3" height="6" rx="0.8"></rect>
-                    <path d="M17.5 6v3M17.5 15v2"></path>
-                  </svg>
-                </span>
-                <span class="hub-tile-title">Historia</span>
+              <button class="bottom-nav-item" onclick="document.getElementById('active-games-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                <span class="bottom-nav-badge">3</span>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="9" width="11" height="11" rx="2.5"></rect>
+                  <circle cx="6.8" cy="12.8" r="0.9" fill="currentColor"></circle>
+                  <circle cx="10.2" cy="16.2" r="0.9" fill="currentColor"></circle>
+                  <path d="M11 9V6.5A2.5 2.5 0 0 1 13.5 4h5A2.5 2.5 0 0 1 21 6.5v5a2.5 2.5 0 0 1-2.5 2.5H14"></path>
+                </svg>
+                <span>Gry</span>
               </button>
-
-              <button class="hub-tile" onclick="document.getElementById('notifications-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
-                <span class="hub-badge alert-count">8</span>
-                <span class="hub-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 5V3M9.5 3h5"></path>
-                    <path d="M4 17a8 8 0 0 1 16 0"></path>
-                    <path d="M2.5 17h19"></path>
-                    <path d="M4 20h16"></path>
-                  </svg>
-                </span>
-                <span class="hub-tile-title">Powiadomienia</span>
+              <button class="bottom-nav-item">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="8" width="12" height="8" rx="4"></rect>
+                  <circle cx="12" cy="4" r="1.5"></circle>
+                  <circle cx="12" cy="20" r="1.5"></circle>
+                  <circle cx="3" cy="12" r="1.5"></circle>
+                  <circle cx="21" cy="12" r="1.5"></circle>
+                </svg>
+                <span>Znajomi</span>
               </button>
-            </div>
+              <button class="bottom-nav-item">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19h16"></path>
+                  <rect x="6" y="11" width="3" height="5" rx="0.8"></rect>
+                  <rect x="11" y="7" width="3" height="7" rx="0.8"></rect>
+                  <rect x="16" y="9" width="3" height="6" rx="0.8"></rect>
+                </svg>
+                <span>Historia</span>
+              </button>
+            </nav>
 
             <div class="home-indicator"></div>
           </div>
@@ -2188,11 +2577,11 @@
 
         <!-- TELEFON 2: AKTYWNE GRY -->
         <div class="phone-col" id="active-games-phone">
-          <div class="phone-caption">Aktywne gry (Lista pokoi)</div>
+          <div class="phone-caption">2. Aktywne gry <span class="impl-tag impl-todo">✕ Brak osobnego UI</span></div>
           <div class="phone-frame">
             <div class="status-bar">
               <span>21:37</span>
-              <span>5G • 84%</span>
+              <span>5G • 67%</span>
             </div>
 
             <div class="notif-header">
@@ -2307,15 +2696,45 @@
               </button>
             </div>
 
-            <button class="btn btn-secondary" style="width:100%;height:46px;">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"></path>
-                <rect x="8" y="8" width="3" height="3"></rect>
-                <rect x="13" y="8" width="3" height="3"></rect>
-                <rect x="8" y="13" width="3" height="3"></rect>
-              </svg>
-              Dołącz kodem pokoju
-            </button>
+            <!-- Wspólny dolny pasek nawigacji – aktywna zakładka: Gry -->
+            <nav class="bottom-nav" aria-label="Nawigacja główna">
+              <button class="bottom-nav-item" onclick="document.getElementById('home-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10.5L12 3l9 7.5"></path>
+                  <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+                </svg>
+                <span>Start</span>
+              </button>
+              <button class="bottom-nav-item is-active">
+                <span class="bottom-nav-badge">3</span>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="9" width="11" height="11" rx="2.5"></rect>
+                  <circle cx="6.8" cy="12.8" r="0.9" fill="currentColor"></circle>
+                  <circle cx="10.2" cy="16.2" r="0.9" fill="currentColor"></circle>
+                  <path d="M11 9V6.5A2.5 2.5 0 0 1 13.5 4h5A2.5 2.5 0 0 1 21 6.5v5a2.5 2.5 0 0 1-2.5 2.5H14"></path>
+                </svg>
+                <span>Gry</span>
+              </button>
+              <button class="bottom-nav-item">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="8" width="12" height="8" rx="4"></rect>
+                  <circle cx="12" cy="4" r="1.5"></circle>
+                  <circle cx="12" cy="20" r="1.5"></circle>
+                  <circle cx="3" cy="12" r="1.5"></circle>
+                  <circle cx="21" cy="12" r="1.5"></circle>
+                </svg>
+                <span>Znajomi</span>
+              </button>
+              <button class="bottom-nav-item">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19h16"></path>
+                  <rect x="6" y="11" width="3" height="5" rx="0.8"></rect>
+                  <rect x="11" y="7" width="3" height="7" rx="0.8"></rect>
+                  <rect x="16" y="9" width="3" height="6" rx="0.8"></rect>
+                </svg>
+                <span>Historia</span>
+              </button>
+            </nav>
 
             <div class="home-indicator"></div>
           </div>
@@ -2323,16 +2742,17 @@
 
         <!-- TELEFON 3: OKNO POKOJU -->
         <div class="phone-col" id="room-phone">
-          <div class="phone-caption">Okno Pokoju (Podgląd Rozgrywki)</div>
+          <div class="phone-caption">3. Okno Pokoju <span class="impl-tag impl-done">✓ Trasa BetFeed</span> <span class="impl-tag impl-todo">✕ Brak UI</span></div>
           <div class="phone-frame">
             <div class="status-bar">
               <span>21:37</span>
-              <span>5G • 84%</span>
+              <span>5G • 67%</span>
             </div>
 
+            <!-- Górna belka pokoju: Wróć + Nazwa + Saldo + QR + Ustawienia pokoju -->
             <div class="top-bar">
               <div class="notif-header-title" style="min-width:0;">
-                <button class="btn btn-icon" style="width:36px;height:36px;border-radius:10px;" aria-label="Wróć">
+                <button class="btn btn-icon" style="width:34px;height:34px;border-radius:10px;" aria-label="Wróć" onclick="document.getElementById('active-games-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M15 18l-6-6 6-6"></path>
                   </svg>
@@ -2343,56 +2763,46 @@
                 </div>
               </div>
 
-              <div class="top-actions">
-                <div class="coin-pill" style="height:36px;padding:0 10px;font-size:12px;">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <div class="top-actions" style="gap:6px;">
+                <div class="coin-pill" style="height:34px;padding:0 9px;font-size:12px;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <ellipse cx="12" cy="7" rx="7" ry="3"></ellipse>
                     <path d="M5 7v4c0 1.66 3.13 3 7 3s7-1.34 7-3V7"></path>
                   </svg>
                   <span>1 450</span>
                 </div>
-                <button class="btn btn-icon" style="width:36px;height:36px;border-radius:10px;" aria-label="Kod QR pokoju" title="Zaproś kodem QR">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <button class="btn btn-icon" style="width:34px;height:34px;border-radius:10px;" aria-label="Kod QR pokoju" title="Zaproś kodem QR">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                     <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"></path>
                     <rect x="8" y="8" width="3" height="3"></rect>
                     <rect x="13" y="8" width="3" height="3"></rect>
                     <rect x="8" y="13" width="3" height="3"></rect>
                   </svg>
                 </button>
+                <button class="btn btn-icon" style="width:34px;height:34px;border-radius:10px;" aria-label="Ustawienia pokoju" title="Ustawienia pokoju i gracze" onclick="document.getElementById('room-settings-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="4" y1="7" x2="20" y2="7"></line>
+                    <circle cx="9" cy="7" r="2.2" fill="var(--surface-elevated)"></circle>
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <circle cx="16" cy="12" r="2.2" fill="var(--surface-elevated)"></circle>
+                    <line x1="4" y1="17" x2="20" y2="17"></line>
+                    <circle cx="11" cy="17" r="2.2" fill="var(--surface-elevated)"></circle>
+                  </svg>
+                </button>
               </div>
             </div>
 
-            <div class="players-strip">
-              <div class="player-chip is-leader">
-                <div class="player-mini-av">KB</div>
-                <span class="player-nick">Kuba</span>
-                <span class="player-pts">2 100</span>
-              </div>
-              <div class="player-chip">
-                <div class="player-mini-av">BK</div>
-                <span class="player-nick">Bartek</span>
-                <span class="player-pts">1 450</span>
-              </div>
-              <div class="player-chip">
-                <div class="player-mini-av">AN</div>
-                <span class="player-nick">Ania</span>
-                <span class="player-pts">980</span>
-              </div>
-              <div class="player-chip is-joker" title="Odznaka Krętacz">
-                <div class="player-mini-av">MK</div>
-                <span class="player-nick">Marek</span>
-                <span class="player-pts">420</span>
-              </div>
-            </div>
-
+            <!-- Filtry z mini-licznikami nowych elementów (1, 2...) -->
             <div class="filter-strip" id="room-filters">
               <button class="btn btn-pill is-active" data-status="all">Wszystkie</button>
-              <button class="btn btn-pill" data-status="open">Otwarte</button>
-              <button class="btn btn-pill" data-status="veto">Weto</button>
-              <button class="btn btn-pill" data-status="settled">Historia</button>
+              <button class="btn btn-pill" data-status="open">Otwarte <span class="tab-count">2</span></button>
+              <button class="btn btn-pill" data-status="veto">Weto <span class="tab-count is-accent">1</span></button>
+              <button class="btn btn-pill" data-status="settled">Historia <span class="tab-count">1</span></button>
             </div>
 
-            <div class="room-bets" id="room-bets">
+            <!-- Przewijana lista zakładów (bez rozciągania telefonu) -->
+            <div class="phone-scroll has-fab">
+              <div class="room-bets" id="room-bets">
               <article class="room-bet-card is-veto" data-status="veto">
                 <div class="live-row">
                   <span class="badge badge-accent">WETO 00:38</span>
@@ -2417,7 +2827,7 @@
 
               <article class="room-bet-card" data-status="open">
                 <div class="live-row">
-                  <span class="badge badge-primary">LIVE • 14m</span>
+                  <span class="badge badge-primary">NOWY • 14m</span>
                   <span class="badge badge-lavender">HIDDEN BET</span>
                 </div>
                 <div class="bet-q">Czy Bartek zbije dzisiaj szklankę?</div>
@@ -2436,6 +2846,18 @@
                 </div>
               </article>
 
+              <article class="room-bet-card" data-status="open">
+                <div class="live-row">
+                  <span class="badge badge-primary">NOWY • 25m</span>
+                  <span class="notif-time">Pula: 400</span>
+                </div>
+                <div class="bet-q">Kto pierwszy zamówi kebab po 2:00?</div>
+                <div class="bet-btn-row">
+                  <button class="btn btn-primary">Obstaw</button>
+                  <button class="btn btn-secondary">3 warianty</button>
+                </div>
+              </article>
+
               <article class="room-bet-card" data-status="settled">
                 <div class="live-row">
                   <span class="badge badge-win">WYGRANA +240</span>
@@ -2443,17 +2865,59 @@
                 </div>
                 <div class="bet-q">Pizza przyjedzie spóźniona?</div>
               </article>
+              </div>
             </div>
 
-            <button class="btn btn-primary" style="width:100%;height:50px;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Pływający przycisk FAB – Nowy Zakład (wyraźnie ponad navbarem, z ikoną kości i podpisem) -->
+            <button class="fab-add" aria-label="Nowy zakład" title="Dodaj nowy zakład" onclick="document.getElementById('create-bet-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="9" width="11" height="11" rx="2.5"></rect>
                 <circle cx="6.8" cy="12.8" r="0.9" fill="currentColor"></circle>
                 <circle cx="10.2" cy="16.2" r="0.9" fill="currentColor"></circle>
                 <path d="M11 9V6.5A2.5 2.5 0 0 1 13.5 4h5A2.5 2.5 0 0 1 21 6.5v5a2.5 2.5 0 0 1-2.5 2.5H14"></path>
               </svg>
-              NOWY ZAKŁAD
+              <span>+ Zakład</span>
             </button>
+
+            <!-- Wspólny dolny pasek nawigacji – aktywna zakładka: Gry -->
+            <nav class="bottom-nav" aria-label="Nawigacja główna">
+              <button class="bottom-nav-item" onclick="document.getElementById('home-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10.5L12 3l9 7.5"></path>
+                  <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+                </svg>
+                <span>Start</span>
+              </button>
+              <button class="bottom-nav-item is-active" onclick="document.getElementById('active-games-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                <span class="bottom-nav-badge">3</span>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="9" width="11" height="11" rx="2.5"></rect>
+                  <circle cx="6.8" cy="12.8" r="0.9" fill="currentColor"></circle>
+                  <circle cx="10.2" cy="16.2" r="0.9" fill="currentColor"></circle>
+                  <path d="M11 9V6.5A2.5 2.5 0 0 1 13.5 4h5A2.5 2.5 0 0 1 21 6.5v5a2.5 2.5 0 0 1-2.5 2.5H14"></path>
+                </svg>
+                <span>Gry</span>
+              </button>
+              <button class="bottom-nav-item">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="8" width="12" height="8" rx="4"></rect>
+                  <circle cx="12" cy="4" r="1.5"></circle>
+                  <circle cx="12" cy="20" r="1.5"></circle>
+                  <circle cx="3" cy="12" r="1.5"></circle>
+                  <circle cx="21" cy="12" r="1.5"></circle>
+                </svg>
+                <span>Znajomi</span>
+              </button>
+              <button class="bottom-nav-item">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19h16"></path>
+                  <rect x="6" y="11" width="3" height="5" rx="0.8"></rect>
+                  <rect x="11" y="7" width="3" height="7" rx="0.8"></rect>
+                  <rect x="16" y="9" width="3" height="6" rx="0.8"></rect>
+                </svg>
+                <span>Historia</span>
+              </button>
+            </nav>
 
             <div class="home-indicator"></div>
           </div>
@@ -2461,11 +2925,11 @@
 
         <!-- TELEFON 4: POWIADOMIENIA (8 TYPÓW) -->
         <div class="phone-col" id="notifications-phone">
-          <div class="phone-caption">Ekran Powiadomień (8 typów)</div>
+          <div class="phone-caption">4. Ekran Powiadomień <span class="impl-tag impl-todo">✕ Brak trasy i UI</span></div>
           <div class="phone-frame">
             <div class="status-bar">
               <span>21:37</span>
-              <span>5G • 84%</span>
+              <span>5G • 67%</span>
             </div>
 
             <div class="notif-header">
@@ -2487,7 +2951,8 @@
               <button class="btn btn-pill" data-cat="social">Pokoje</button>
             </div>
 
-            <div class="notif-list" id="notif-list">
+            <div class="phone-scroll">
+              <div class="notif-list" id="notif-list">
               <article class="notif-item type-bookmaker" data-cat="urgent game">
                 <div class="notif-top">
                   <div class="notif-main">
@@ -2659,7 +3124,310 @@
                   <span class="notif-time">14m</span>
                 </div>
               </article>
+              </div>
             </div>
+
+            <!-- Wspólny dolny pasek nawigacji -->
+            <nav class="bottom-nav" aria-label="Nawigacja główna">
+              <button class="bottom-nav-item" onclick="document.getElementById('home-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10.5L12 3l9 7.5"></path>
+                  <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+                </svg>
+                <span>Start</span>
+              </button>
+              <button class="bottom-nav-item" onclick="document.getElementById('active-games-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                <span class="bottom-nav-badge">3</span>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="9" width="11" height="11" rx="2.5"></rect>
+                  <circle cx="6.8" cy="12.8" r="0.9" fill="currentColor"></circle>
+                  <circle cx="10.2" cy="16.2" r="0.9" fill="currentColor"></circle>
+                  <path d="M11 9V6.5A2.5 2.5 0 0 1 13.5 4h5A2.5 2.5 0 0 1 21 6.5v5a2.5 2.5 0 0 1-2.5 2.5H14"></path>
+                </svg>
+                <span>Gry</span>
+              </button>
+              <button class="bottom-nav-item">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="8" width="12" height="8" rx="4"></rect>
+                  <circle cx="12" cy="4" r="1.5"></circle>
+                  <circle cx="12" cy="20" r="1.5"></circle>
+                  <circle cx="3" cy="12" r="1.5"></circle>
+                  <circle cx="21" cy="12" r="1.5"></circle>
+                </svg>
+                <span>Znajomi</span>
+              </button>
+              <button class="bottom-nav-item">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19h16"></path>
+                  <rect x="6" y="11" width="3" height="5" rx="0.8"></rect>
+                  <rect x="11" y="7" width="3" height="7" rx="0.8"></rect>
+                  <rect x="16" y="9" width="3" height="6" rx="0.8"></rect>
+                </svg>
+                <span>Historia</span>
+              </button>
+            </nav>
+
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+
+        <!-- TELEFON 5: USTAWIENIA POKOJU (GRACZE + PARAMETRY) -->
+        <div class="phone-col" id="room-settings-phone">
+          <div class="phone-caption">5. Ustawienia Pokoju <span class="impl-tag impl-todo">✕ Brak trasy i UI</span></div>
+          <div class="phone-frame">
+            <div class="status-bar">
+              <span>21:37</span>
+              <span>5G • 67%</span>
+            </div>
+
+            <div class="notif-header">
+              <div class="notif-header-title">
+                <button class="btn btn-icon" style="width:34px;height:34px;border-radius:10px;" aria-label="Wróć" onclick="document.getElementById('room-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 18l-6-6 6-6"></path>
+                  </svg>
+                </button>
+                <span>Ustawienia pokoju</span>
+              </div>
+              <span class="badge badge-lavender">HOST</span>
+            </div>
+
+            <!-- Gracze przeniesieni z Okna Pokoju -->
+            <div class="form-stack">
+              <div class="live-row">
+                <span class="wb-label" style="font-weight:700;">Uczestnicy i ranking (6)</span>
+                <button class="btn btn-utility" style="height:28px;padding:0 10px;border-radius:8px;font-size:11px;">+ Zaproś QR</button>
+              </div>
+              <div class="players-strip">
+                <div class="player-chip is-leader">
+                  <div class="player-mini-av">KB</div>
+                  <span class="player-nick">Kuba</span>
+                  <span class="player-pts">2 100</span>
+                </div>
+                <div class="player-chip">
+                  <div class="player-mini-av">BK</div>
+                  <span class="player-nick">Bartek</span>
+                  <span class="player-pts">1 450</span>
+                </div>
+                <div class="player-chip">
+                  <div class="player-mini-av">AN</div>
+                  <span class="player-nick">Ania</span>
+                  <span class="player-pts">980</span>
+                </div>
+                <div class="player-chip is-joker" title="Odznaka Krętacz">
+                  <div class="player-mini-av">MK</div>
+                  <span class="player-nick">Marek</span>
+                  <span class="player-pts">420</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="wb-input-wrap">
+              <label class="wb-label">Nazwa pokoju</label>
+              <input class="wb-input" type="text" value="Domówka u Kuby" />
+            </div>
+
+            <div class="param-grid">
+              <div class="param-box">
+                <span>Tryb pokoju</span>
+                <strong>Impreza</strong>
+              </div>
+              <div class="param-box">
+                <span>Zamknięcie zakładu</span>
+                <strong>15 min</strong>
+              </div>
+              <div class="param-box">
+                <span>Okno Weta</span>
+                <strong>45 sek</strong>
+              </div>
+              <div class="param-box">
+                <span>Prowizja twórcy</span>
+                <strong>10%</strong>
+              </div>
+            </div>
+
+            <div class="form-stack" style="margin-top:4px;">
+              <button class="btn btn-primary" style="width:100%;height:46px;">Zapisz zmiany</button>
+              <button class="btn notif-btn-danger" style="width:100%;height:42px;border-radius:12px;font-size:13px;">Opuść pokój</button>
+            </div>
+
+            <nav class="bottom-nav" aria-label="Nawigacja główna">
+              <button class="bottom-nav-item" onclick="document.getElementById('home-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path></svg>
+                <span>Start</span>
+              </button>
+              <button class="bottom-nav-item is-active" onclick="document.getElementById('active-games-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                <span class="bottom-nav-badge">3</span>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="11" height="11" rx="2.5"></rect><circle cx="6.8" cy="12.8" r="0.9" fill="currentColor"></circle><circle cx="10.2" cy="16.2" r="0.9" fill="currentColor"></circle><path d="M11 9V6.5A2.5 2.5 0 0 1 13.5 4h5A2.5 2.5 0 0 1 21 6.5v5a2.5 2.5 0 0 1-2.5 2.5H14"></path></svg>
+                <span>Gry</span>
+              </button>
+              <button class="bottom-nav-item">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="8" rx="4"></rect><circle cx="12" cy="4" r="1.5"></circle><circle cx="12" cy="20" r="1.5"></circle><circle cx="3" cy="12" r="1.5"></circle><circle cx="21" cy="12" r="1.5"></circle></svg>
+                <span>Znajomi</span>
+              </button>
+              <button class="bottom-nav-item">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"></path><rect x="6" y="11" width="3" height="5" rx="0.8"></rect><rect x="11" y="7" width="3" height="7" rx="0.8"></rect><rect x="16" y="9" width="3" height="6" rx="0.8"></rect></svg>
+                <span>Historia</span>
+              </button>
+            </nav>
+
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+
+        <!-- TELEFON 6: NOWY ZAKŁAD (PO KLIKNIĘCIU + W POKOJU) -->
+        <div class="phone-col" id="create-bet-phone">
+          <div class="phone-caption">6. Nowy Zakład <span class="impl-tag impl-todo">✕ Brak trasy i UI</span></div>
+          <div class="phone-frame">
+            <div class="status-bar">
+              <span>21:37</span>
+              <span>5G • 67%</span>
+            </div>
+
+            <div class="notif-header">
+              <div class="notif-header-title">
+                <button class="btn btn-icon" style="width:34px;height:34px;border-radius:10px;" aria-label="Wróć" onclick="document.getElementById('room-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 18l-6-6 6-6"></path>
+                  </svg>
+                </button>
+                <div class="room-header-info">
+                  <span class="room-name">Nowy zakład</span>
+                  <span class="room-sub">Domówka u Kuby</span>
+                </div>
+              </div>
+              <span class="badge badge-lavender">PROWIZJA 10%</span>
+            </div>
+
+            <div class="form-stack">
+              <div class="wb-input-wrap">
+                <label class="wb-label">Pytanie zakładu</label>
+                <input class="wb-input" type="text" placeholder="np. Czy Bartek zbije szklankę?" />
+              </div>
+
+              <div class="wb-input-wrap">
+                <label class="wb-label">Typ zakładu</label>
+                <div class="filter-strip" id="bet-type-pills">
+                  <button class="btn btn-pill is-active">Tak / Nie</button>
+                  <button class="btn btn-pill">Warianty</button>
+                  <button class="btn btn-pill">Czasowy</button>
+                </div>
+              </div>
+
+              <div class="wb-input-wrap">
+                <label class="wb-label">Czas na obstawianie</label>
+                <div class="filter-strip" id="bet-time-pills">
+                  <button class="btn btn-pill">5 min</button>
+                  <button class="btn btn-pill is-active">15 min</button>
+                  <button class="btn btn-pill">30 min</button>
+                  <button class="btn btn-pill">1 godz</button>
+                </div>
+              </div>
+
+              <div class="wb-toggle-row is-on" id="create-bet-hidden-toggle" role="switch" aria-checked="true" tabindex="0">
+                <div class="swatch-info">
+                  <span class="swatch-name">Ukryj przed celem (Hidden Bet)</span>
+                  <span class="swatch-role">Wybrana osoba nie zobaczy zakładu</span>
+                </div>
+                <div class="wb-switch"></div>
+              </div>
+
+              <div class="wb-input-wrap">
+                <label class="wb-label">Cel zakładu (opcjonalnie)</label>
+                <div class="member-chips" id="target-chips">
+                  <button class="member-chip is-selected">Bartek_99</button>
+                  <button class="member-chip">Kuba</button>
+                  <button class="member-chip">Ania</button>
+                  <button class="member-chip">Marek</button>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;height:50px;margin-top:auto;">
+              Opublikuj zakład
+            </button>
+
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+
+        <!-- TELEFON 7: STWORZENIE POKOJU (HOSTUJ GRĘ) -->
+        <div class="phone-col" id="create-room-phone">
+          <div class="phone-caption">7. Hostuj Grę <span class="impl-tag impl-done">✓ Trasa CreateRoom</span> <span class="impl-tag impl-todo">✕ Brak UI</span></div>
+          <div class="phone-frame">
+            <div class="status-bar">
+              <span>21:37</span>
+              <span>5G • 67%</span>
+            </div>
+
+            <div class="notif-header">
+              <div class="notif-header-title">
+                <button class="btn btn-icon" style="width:34px;height:34px;border-radius:10px;" aria-label="Wróć" onclick="document.getElementById('home-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 18l-6-6 6-6"></path>
+                  </svg>
+                </button>
+                <span>Hostuj grę</span>
+              </div>
+            </div>
+
+            <div class="form-stack">
+              <div class="wb-input-wrap">
+                <label class="wb-label">Tryb gry</label>
+                <div class="mode-select-grid" id="host-mode-grid">
+                  <button class="mode-option">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="10" height="14" rx="2" transform="rotate(-8 9 12)"></rect><rect x="10" y="5" width="10" height="14" rx="2" fill="var(--surface)" transform="rotate(8 15 12)"></rect></svg>
+                    <span>1 vs 1</span>
+                  </button>
+                  <button class="mode-option is-active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="11" height="11" rx="2.5"></rect><circle cx="6.8" cy="12.8" r="0.9" fill="currentColor"></circle><circle cx="10.2" cy="16.2" r="0.9" fill="currentColor"></circle><path d="M11 9V6.5A2.5 2.5 0 0 1 13.5 4h5A2.5 2.5 0 0 1 21 6.5v5a2.5 2.5 0 0 1-2.5 2.5H14"></path></svg>
+                    <span>Impreza</span>
+                  </button>
+                  <button class="mode-option">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="8" width="12" height="8" rx="4"></rect><circle cx="12" cy="4" r="1.5"></circle><circle cx="12" cy="20" r="1.5"></circle><circle cx="3" cy="12" r="1.5"></circle><circle cx="21" cy="12" r="1.5"></circle></svg>
+                    <span>Grupa</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="wb-input-wrap">
+                <label class="wb-label">Nazwa pokoju</label>
+                <input class="wb-input" type="text" placeholder="np. Domówka u Kuby" />
+              </div>
+
+              <div class="param-grid">
+                <div class="param-box">
+                  <span>Punkty startowe</span>
+                  <strong>1 000 pkt</strong>
+                </div>
+                <div class="param-box">
+                  <span>Liczba zakładów</span>
+                  <strong>Bez limitu</strong>
+                </div>
+                <div class="param-box">
+                  <span>Czas rozgrywki</span>
+                  <strong>6 godz.</strong>
+                </div>
+                <div class="param-box">
+                  <span>Zamknięcie zakładu</span>
+                  <strong>15 min</strong>
+                </div>
+              </div>
+
+              <div class="wb-input-wrap">
+                <label class="wb-label">Dodaj uczestników</label>
+                <div class="member-chips" id="invite-chips">
+                  <button class="member-chip is-selected">Kuba ✓</button>
+                  <button class="member-chip is-selected">Ania ✓</button>
+                  <button class="member-chip">Marek +</button>
+                  <button class="member-chip">Ola +</button>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;height:50px;margin-top:auto;" onclick="document.getElementById('room-phone').scrollIntoView({ behavior: 'smooth', block: 'center' })">
+              Stwórz pokój
+            </button>
 
             <div class="home-indicator"></div>
           </div>
@@ -2890,7 +3658,7 @@
       root.style.setProperty('--danger', t.danger);
 
       document.getElementById('active-theme-title').textContent = theme.name;
-      document.getElementById('palette-heading').textContent = `1. Paleta Kolorów (${theme.name})`;
+      document.getElementById('palette-heading').innerHTML = `1. Paleta Kolorów (${theme.name}) <span class="impl-tag impl-done">✓ Gotowe (Color.kt + Theme.kt)</span>`;
 
       document.querySelectorAll('#color-grid .color-swatch-card').forEach((card) => {
         const token = card.dataset.token;
@@ -2907,6 +3675,47 @@
       document.querySelectorAll('#palette-switcher .palette-btn').forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
       applyTheme(btn.dataset.theme);
+    });
+
+    // Ustaw zwycięski motyw Clean Paper jako domyślny przy starcie
+    applyTheme('paper');
+
+    // Interaktywność nowych ekranów: Nowy zakład + Hostuj grę
+    ['bet-type-pills', 'bet-time-pills'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (event) => {
+        const pill = event.target.closest('.btn-pill');
+        if (!pill) return;
+        document.querySelectorAll(`#${id} .btn-pill`).forEach((b) => b.classList.remove('is-active'));
+        pill.classList.add('is-active');
+      });
+    });
+
+    const createHiddenToggle = document.getElementById('create-bet-hidden-toggle');
+    createHiddenToggle.addEventListener('click', () => {
+      const isOn = createHiddenToggle.classList.toggle('is-on');
+      createHiddenToggle.setAttribute('aria-checked', String(isOn));
+    });
+
+    document.getElementById('target-chips').addEventListener('click', (event) => {
+      const chip = event.target.closest('.member-chip');
+      if (!chip) return;
+      document.querySelectorAll('#target-chips .member-chip').forEach((c) => c.classList.remove('is-selected'));
+      chip.classList.add('is-selected');
+    });
+
+    document.getElementById('host-mode-grid').addEventListener('click', (event) => {
+      const opt = event.target.closest('.mode-option');
+      if (!opt) return;
+      document.querySelectorAll('#host-mode-grid .mode-option').forEach((o) => o.classList.remove('is-active'));
+      opt.classList.add('is-active');
+    });
+
+    document.getElementById('invite-chips').addEventListener('click', (event) => {
+      const chip = event.target.closest('.member-chip');
+      if (!chip) return;
+      const selected = chip.classList.toggle('is-selected');
+      const base = chip.textContent.replace(/[✓+]/g, '').trim();
+      chip.textContent = selected ? `${base} ✓` : `${base} +`;
     });
   </script>
 </body>
