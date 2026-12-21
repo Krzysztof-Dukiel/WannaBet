@@ -264,3 +264,242 @@ fun WannaBetHiddenBetSwitch(
         }
     }
 }
+//przyciusk weto itd
+
+@Composable
+fun WannaBetIconButton(
+    icon: ImageVector,
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    badgeCount: Int? = null
+) {
+    Box(modifier = modifier) {
+        Surface(
+            shape = ButtonShape,
+            color = MaterialTheme.colorScheme.surface,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            modifier = Modifier
+                .size(40.dp)
+                .clip(ButtonShape)
+                .clickable(onClick = onClick)
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = contentDescription,
+                    tint = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+        if (badgeCount != null && badgeCount > 0) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .size(18.dp)
+                    .clip(CircleShape)
+                    .background(WannaBetColors.extended.accentVeto)
+            ) {
+                Text(
+                    text = badgeCount.toString(),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color.White
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun WannaBetUtilityButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null
+) {
+    Surface(
+        shape = ButtonShape,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = modifier
+            .clip(ButtonShape)
+            .clickable(onClick = onClick)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center,
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+        ) {
+            if (icon != null) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+            }
+            Text(
+                text = text,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+    }
+}
+
+//szybkie stawki
+
+@Composable
+fun WannaBetQuickStakesRow(
+    stakes: List<String> = listOf("50", "100", "250", "ALL IN"),
+    selectedStake: String,
+    onStakeSelected: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = modifier.fillMaxWidth()
+    ) {
+        stakes.forEach { stake ->
+            val isSelected = stake == selectedStake
+            Surface(
+                shape = ButtonShape,
+                color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
+                border = if (isSelected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(ButtonShape)
+                    .clickable { onStakeSelected(stake) }
+            ) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier.padding(vertical = 10.dp)
+                ) {
+                    Text(
+                        text = stake,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+        }
+    }
+}
+
+//karta powiadomien
+
+enum class NotificationCardType {
+    VETO_WINDOW,    // 1.Okno Weta
+    DISPUTE_ALERT,  // 2. spór / alert
+    USER_ACTION,    // 3. akcja uzytkownika
+    RESULT_INFO     // 4. wnyik / ciche info
+}
+
+@Composable
+fun WannaBetNotificationCard(
+    type: NotificationCardType,
+    title: String,
+    subtitle: String,
+    badgeText: String,
+    modifier: Modifier = Modifier,
+    metaLabel: String? = null,
+    primaryActionText: String? = null,
+    onPrimaryAction: () -> Unit = {},
+    secondaryActionText: String? = null,
+    onSecondaryAction: () -> Unit = {}
+) {
+    val accentColor = when (type) {
+        NotificationCardType.VETO_WINDOW -> WannaBetColors.extended.accentVeto
+        NotificationCardType.DISPUTE_ALERT -> MaterialTheme.colorScheme.error
+        NotificationCardType.USER_ACTION -> MaterialTheme.colorScheme.secondary
+        NotificationCardType.RESULT_INFO -> WannaBetColors.extended.success
+    }
+
+    val badgeContainer = when (type) {
+        NotificationCardType.VETO_WINDOW -> WannaBetColors.extended.accentVeto
+        NotificationCardType.DISPUTE_ALERT -> MaterialTheme.colorScheme.error
+        NotificationCardType.USER_ACTION -> MaterialTheme.colorScheme.surfaceVariant
+        NotificationCardType.RESULT_INFO -> WannaBetColors.extended.success.copy(alpha = 0.14f)
+    }
+
+    val badgeContent = when (type) {
+        NotificationCardType.VETO_WINDOW, NotificationCardType.DISPUTE_ALERT -> Color.White
+        NotificationCardType.USER_ACTION -> MaterialTheme.colorScheme.onSurface
+        NotificationCardType.RESULT_INFO -> WannaBetColors.extended.success
+    }
+
+    Surface(
+        shape = CardShape,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Row(modifier = Modifier.fillMaxWidth()) {
+            // Pionowy pasek statusu po lewej (dokładnie jak w toolkit.html!)
+            Box(
+                modifier = Modifier
+                    .width(4.dp)
+                    .height(if (primaryActionText != null) 128.dp else 76.dp)
+                    .background(accentColor)
+            )
+            Column(
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(14.dp)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = metaLabel ?: "",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    WannaBetStatusBadge(
+                        text = badgeText,
+                        containerColor = badgeContainer,
+                        contentColor = badgeContent
+                    )
+                }
+
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+
+                if (primaryActionText != null) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        WannaBetHighlightButton(
+                            text = primaryActionText,
+                            onClick = onPrimaryAction,
+                            modifier = Modifier.weight(1f)
+                        )
+                        if (secondaryActionText != null) {
+                            WannaBetUtilityButton(
+                                text = secondaryActionText,
+                                onClick = onSecondaryAction
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

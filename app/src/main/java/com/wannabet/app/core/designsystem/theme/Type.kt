@@ -5,6 +5,17 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.Font
+import com.wannabet.app.R
+
+val SpaceGrotesk = FontFamily(
+    Font(R.font.space_grotesk_bold, FontWeight.Bold)
+)
+
+val Ubuntu = FontFamily(
+    Font(R.font.ubuntu_regular, FontWeight.Normal),
+    Font(R.font.ubuntu_medium, FontWeight.Medium)
+)
 
 val WannaBetTypography = Typography(
     // Ekran / Display (24px • Bold)
